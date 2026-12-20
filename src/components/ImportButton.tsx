@@ -7,8 +7,6 @@ import { user } from "../state";
 import styles from "./ImportButton.module.css";
 
 const ImportButton: Component = () => {
-  const userId = user()?.id;
-
   return (
     <label class={["btn", "outlined", styles.container]}>
       <input
@@ -16,6 +14,8 @@ const ImportButton: Component = () => {
         accept=".xml"
         type="file"
         onChange={async (e) => {
+          const userId = user()?.id;
+
           if (!userId) {
             return alert("missing user id");
           }
@@ -26,7 +26,7 @@ const ImportButton: Component = () => {
           await setDoc(doc(db, "subscriptions", userId), { userId, ...subscriptions });
         }}
       />
-      <button disabled={!userId} class="full-width">
+      <button class="full-width">
         <FileUploadIcon /> Import
       </button>
     </label>

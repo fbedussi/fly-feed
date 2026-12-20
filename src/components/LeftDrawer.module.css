@@ -37,16 +37,13 @@
 
 
 @media screen and (min-width: 1200px) {
-  .overlay {
-    display: none;
-  }
-
   .leftDrawer {
     position: static;
     transform: none !important;
     border-top: none;
     z-index: initial;
     resize: horizontal;
+    height: 100% !important;
   }
 
   .closeButtonWrapper {

@@ -4,6 +4,7 @@
     --color-success: #2e7d32;
     --color-error: red;
     --color-text-on-primary: white;
+    --color-text-on-error: white;
     --color-text: rgba(0, 0, 0, 0.6);
     --color-background: white;
     --color-background-highlight: lightgrey;
@@ -121,6 +122,7 @@ label:has(input[type="checkbox"]) {
     display: flex;
     gap: 0.25rem;
     align-items: center;
+    flex-direction: row;
 }
 
 fieldset {
@@ -206,7 +208,7 @@ fieldset {
     color: var(--color-text-on-primary);
     padding: var(--form-el-y-padding) var(--form-el-x-padding);
     border-radius: var(--border-radius);
-    border: solid var(--color-primary) var(--border-size);
+    border: solid var(--background-color) var(--border-size);
     background-image: radial-gradient(circle, transparent 1%, var(--background-color) 1%);
     background-position: center;
     background-size: 15000%;
@@ -230,15 +232,27 @@ fieldset {
         color: var(--color-primary);
     }
 
+    &.warning {
+        --background-color: var(--color-error);
+        color: var(--color-text-on-error);
+    }
+
     &.outlined {
-        --background-color: var(--color-background);
+        background-color: var(--color-background);
         color: var(--color-primary);
+
+        &.warning {
+            color: var(--color-error)
+        }
     }
 
     &.text {
         --background-color: var(--color-background);
-        border-color: var(--color-background);
         color: var(--color-primary);
+    }
+
+    &.warning {
+        --backgroun-color: var(--color-error);
     }
 }
 
@@ -282,7 +296,7 @@ fieldset {
         top: 0;
         right: 0;
         transform: translate(100%, -45%);
-        background-color: var(--color-secondary);
+        background-color: var(--color-primary);
         color: white;
         font-size: 0.75rem;
         border-radius: 2rem;
@@ -412,7 +426,7 @@ dialog {
             max-height: none;
             border-color: transparent;
         }
-        
+
         &.left {
             left: 0;
             right: auto;
@@ -425,6 +439,17 @@ dialog {
             right: 0;
             border-radius: var(--border-radius) 0 0 var(--border-radius);
             transform: translate(100%, 0);
+        }
+
+        &.top {
+            top: 0;
+            left: 0;
+            width: 100%;
+            max-width: none;
+            max-height: 80%;
+            border-color: transparent;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            transform: translate(0, -100%);
         }
     }
 
@@ -453,6 +478,10 @@ dialog[open] {
 
             &.right {
                 transform: translate(100%, 0);
+            }
+
+            &.top {
+                transform: translate(0, -100%);
             }
         }
     }
@@ -600,6 +629,7 @@ option:checked {
 }
 
 .chip {
+
     border: solid 1px var(--color-primary);
     border-radius: 4rem;
     color: var(--color-primary);
@@ -609,4 +639,9 @@ option:checked {
     display: flex;
     align-items: center;
     gap: .5rem;
+
+    &.secondary {
+        border-color: var(--color-secondary);
+        color: var(--color-secondary);
+    }
 }

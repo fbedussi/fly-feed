@@ -16,9 +16,24 @@ function AppBar(props: ParentProps<{ class?: JSX.ElementAttributes<HTMLDivElemen
   return <div class={["top-app-bar", props.class]}>{props.children}</div>;
 }
 
-function Button(props: ParentProps<{ class?: string, type?: HTMLButtonElement["type"]; onClick?: () => void }>) {
+function Button(
+  props: ParentProps<{
+    class?: string;
+    type?: HTMLButtonElement["type"];
+    onClick?: (
+      e: MouseEvent & {
+        currentTarget: HTMLButtonElement;
+        target: Element;
+      },
+    ) => void;
+  }>,
+) {
   return (
-    <button type={props.type ?? "button"} class={["btn", props.class]}>
+    <button
+      onClick={(e) => props.onClick?.(e)}
+      type={props.type ?? "button"}
+      class={["btn", props.class]}
+    >
       {props.children}
     </button>
   );
@@ -78,14 +93,18 @@ function TextField(props: {
   label: string;
   type?: HTMLInputElement["type"];
   class?: string;
+  inputRef?: JSX.Ref<HTMLInputElement>;
+  onFocus?: () => void;
 }) {
   return (
     <label class={props.class}>
       <div>{props.label}</div>
       <input
+        ref={props.inputRef}
         type={props.type ?? "text"}
         value={props.value}
         onChange={(e) => props.onChange && props.onChange(e)}
+        onFocus={() => props.onFocus?.()}
       />
     </label>
   );
@@ -238,7 +257,7 @@ function Chip(
   }>,
 ) {
   return (
-    <button class={["chip", props.class]} onClick={() => props.onDelete()}>
+    <button class={["chip", props.class, {secondary: props.color === 'secondary'}]} onClick={() => props.onDelete()}>
       {props.label} <ClearIcon />
     </button>
   );

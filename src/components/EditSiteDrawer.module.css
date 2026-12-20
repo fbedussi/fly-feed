@@ -1,0 +1,26 @@
+.topDrawerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.closeButtonWrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.muteAndDelete {
+  display: flex;
+  justify-content: space-between;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-around;
+}

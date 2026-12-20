@@ -58,8 +58,6 @@ const Site: Component<Props> = (props) => {
           {props.site.muted && <UpdateDisabledIcon />}
           <Badge
             badgeContent={getNumberOfNewArticles()}
-            // color="primary"
-            // sx={{ maxWidth: isSelected() ? 'calc(100% - 5rem)' : 'calc(100% - 1rem)' }}
           >
             <div
               draggable="true"
@@ -94,7 +92,6 @@ const Site: Component<Props> = (props) => {
                 size="small"
                 onClick={(e) => {
                   e.stopPropagation();
-
                   setSiteToEdit({ ...props.site, categoryId: props.categoryId });
                 }}
               >
