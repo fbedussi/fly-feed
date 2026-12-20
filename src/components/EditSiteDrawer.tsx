@@ -1,13 +1,21 @@
-import { Component, createEffect, createSignal, onSettled } from "solid-js";
+import { createEffect, createSignal, onSettled } from "solid-js";
 
-import { Button, CloseIcon, DeleteIcon, IconButton, Snackbar, TextField } from "../styleguide";
+import {
+  Button,
+  Checkbox,
+  CloseIcon,
+  DeleteIcon,
+  IconButton,
+  Snackbar,
+  TextField,
+} from "../styleguide";
 import styles from "./EditSiteDrawer.module.css";
 import { useGetSubscriptions, useSetSubscriptions } from "../primitives/db";
 import { useSearchParams } from "@solidjs/router";
 import { setSiteToEdit, siteToEdit } from "../state";
 import { SiteDb } from "../model";
 
-const EditSiteDrawer: Component = () => {
+export default function EditSiteDrawer() {
   const [, setSearchParams] = useSearchParams();
 
   const subscriptionsQuery = useGetSubscriptions();
@@ -172,10 +180,10 @@ const EditSiteDrawer: Component = () => {
   );
 
   onSettled(() => {
-    drawerEl?.addEventListener('close', () => {
-      setSiteToEdit(null)
-    })
-  })
+    drawerEl?.addEventListener("close", () => {
+      setSiteToEdit(null);
+    });
+  });
 
   return (
     <>
@@ -235,23 +243,20 @@ const EditSiteDrawer: Component = () => {
               }}
             />
             <div class={styles.muteAndDelete}>
-              <label>
-                <input
-                  type="checkbox"
-                  name="mute"
-                  checked={siteToEdit()?.muted || false}
-                  onChange={(e) => {
-                    const siteToEditData = siteToEdit();
-                    if (siteToEditData) {
-                      setSiteToEdit({
-                        ...siteToEditData,
-                        muted: e.currentTarget.checked,
-                      });
-                    }
-                  }}
-                />
+              <Checkbox
+                checked={siteToEdit()?.muted || false}
+                onChange={(e) => {
+                  const siteToEditData = siteToEdit();
+                  if (siteToEditData) {
+                    setSiteToEdit({
+                      ...siteToEditData,
+                      muted: e.currentTarget.checked,
+                    });
+                  }
+                }}
+              >
                 Mute
-              </label>
+              </Checkbox>
               <Button
                 class="warning outlined"
                 onClick={(e) => {
@@ -292,5 +297,3 @@ const EditSiteDrawer: Component = () => {
     </>
   );
 };
-
-export default EditSiteDrawer;

@@ -8,12 +8,13 @@ import styles from "./index.module.css";
 import LoadinPage from "./Loading";
 import RightDrawer from "../components/RightDrawer";
 import EditSiteDrawer from "../components/EditSiteDrawer";
+import EditCategoryDrawer from "../components/EditCategoryDrawer";
 
 export default function Home() {
   return (
     <Loading fallback={<LoadinPage />}>
       <EditSiteDrawer />
-      {/* <EditCategoryDrawer /> */}
+      <EditCategoryDrawer />
 
       <Header />
       <div class={styles.menuAndMain}>

@@ -1,5 +1,4 @@
-import { Component, createSignal, For, Show } from "solid-js";
-
+import { createSignal, For, Show } from "solid-js";
 import { leftDrawerEl, setCategoryToEdit, setLeftDrawerEl } from "../state";
 import { AddIcon, CloseIcon, IconButton, TextField } from "../styleguide";
 import Category from "./Category";
@@ -9,7 +8,7 @@ import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubsc
 import { useGetSubscriptions } from "../primitives/db";
 import { onSwipe } from "../libs/swipe";
 
-const LeftDrawer: Component = () => {
+export default function LeftDrawer() {
   const [searchTerm, setSearchTerm] = createSignal("");
   const subscriptionsQuery = useGetSubscriptions();
 
@@ -34,12 +33,7 @@ const LeftDrawer: Component = () => {
         })}
       >
         <div class={styles.closeButtonWrapper}>
-          <IconButton
-            size="large"
-            aria-label="menu"
-            command="close"
-            commandfor="left-drawer"
-          >
+          <IconButton size="large" aria-label="menu" command="close" commandfor="left-drawer">
             <CloseIcon />
           </IconButton>
         </div>
@@ -87,6 +81,4 @@ const LeftDrawer: Component = () => {
       </div>
     </dialog>
   );
-};
-
-export default LeftDrawer;
+}

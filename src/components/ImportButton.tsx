@@ -1,12 +1,11 @@
 import { doc, setDoc } from "firebase/firestore";
-import { Component } from "solid-js";
 import { convertOpmlToJson, parseXml, readFile } from "../libs/files";
 import { FileUploadIcon } from "../styleguide";
 import { db } from "../backend/init";
 import { user } from "../state";
 import styles from "./ImportButton.module.css";
 
-const ImportButton: Component = () => {
+export default function ImportButton() {
   return (
     <label class={["btn", "outlined", styles.container]}>
       <input
@@ -32,5 +31,3 @@ const ImportButton: Component = () => {
     </label>
   );
 };
-
-export default ImportButton;

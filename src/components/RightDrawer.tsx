@@ -1,11 +1,11 @@
-import { Component, createSignal } from "solid-js";
+import { createSignal } from "solid-js";
 
 import { Button, CloseIcon, FileDownloadIcon, IconButton } from "../styleguide";
 import LogoutModal from "./LogoutModal";
 import styles from "./RightDrawer.module.css";
 import ImportButton from "./ImportButton";
 
-const RightDrawer: Component = () => {
+export default function RightDrawer() {
   const [openLogoutModal, setOpenLogoutModal] = createSignal(false);
 
   return (
@@ -47,5 +47,3 @@ const RightDrawer: Component = () => {
     </dialog>
   );
 };
-
-export default RightDrawer;

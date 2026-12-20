@@ -1,5 +1,4 @@
 import {
-  Component,
   For,
   createEffect,
   createMemo,
@@ -25,7 +24,7 @@ import { onSwipe } from "../libs/swipe";
 import { createVirtualList } from "@solid-primitives/virtual";
 import LoadinPage from "../routes/Loading";
 
-const Main: Component = () => {
+export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const subscriptions = useGetSubscriptions();
@@ -249,5 +248,3 @@ const Main: Component = () => {
     </Loading>
   );
 };
-
-export default Main;

@@ -1,4 +1,4 @@
-import { Component, Show } from "solid-js";
+import { Show } from "solid-js";
 import { SiteDb } from "../model";
 import {
   Badge,
@@ -14,13 +14,11 @@ import styles from "./Site.module.css";
 import { articles, MAX_ERRORS, setSiteToEdit } from "../state";
 import { useSetSubscriptionsLoading } from "../primitives/db";
 
-type Props = {
+export default function Site(props:{
   site: SiteDb;
   categoryId?: string;
   sx?: Record<string, any>;
-};
-
-const Site: Component<Props> = (props) => {
+}) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const isSelected = () => {
@@ -104,5 +102,3 @@ const Site: Component<Props> = (props) => {
     </li>
   );
 };
-
-export default Site;

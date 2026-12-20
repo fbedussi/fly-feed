@@ -1,4 +1,4 @@
-import { Accessor, Component } from "solid-js";
+import { Accessor } from "solid-js";
 
 import { logoutBe } from "../backend/login";
 import { setUser } from "../state";
@@ -19,12 +19,7 @@ const logout = () =>
       alert(error.message);
     });
 
-type Props = {
-  open: Accessor<boolean>;
-  handleClose: () => void;
-};
-
-const LogoutModal: Component<Props> = (props) => {
+export default function LogoutModal(props: { open: Accessor<boolean>; handleClose: () => void }) {
   return (
     <Modal
       open={props.open()}
@@ -53,6 +48,4 @@ const LogoutModal: Component<Props> = (props) => {
       {/* </Paper> */}
     </Modal>
   );
-};
-
-export default LogoutModal;
+}

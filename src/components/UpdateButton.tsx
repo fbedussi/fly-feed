@@ -1,4 +1,4 @@
-import { Component, createSignal } from "solid-js";
+import { createSignal } from "solid-js";
 import { Article, FetchKo, FetchOk } from "../model";
 import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
 import { articles, MAX_ERRORS, setArticles, setScrollToTop, showScrollToTop } from "../state";
@@ -17,7 +17,8 @@ const sanitizeContent = (content = "") => {
     images,
   };
 };
-const UpdateButton: Component = () => {
+
+export default function UpdateButton() {
   const [updating, setUpdating] = createSignal(false);
 
   const subscriptionsQuery = useGetSubscriptions();
@@ -149,6 +150,4 @@ const UpdateButton: Component = () => {
       )}
     </Fab>
   );
-};
-
-export default UpdateButton;
+}

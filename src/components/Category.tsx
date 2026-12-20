@@ -21,11 +21,8 @@ import {
   useSetSubscriptions,
   useSetSubscriptionsLoading,
 } from "../primitives/db";
-type Props = {
-  category: CategoryDb & { draft?: boolean };
-};
 
-const Category: Component<Props> = (props) => {
+export default function Category(props: { category: CategoryDb & { draft?: boolean } }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const isOpen = () => {
@@ -153,6 +150,4 @@ const Category: Component<Props> = (props) => {
       </Collapse>
     </li>
   );
-};
-
-export default Category;
+}

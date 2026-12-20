@@ -257,7 +257,10 @@ function Chip(
   }>,
 ) {
   return (
-    <button class={["chip", props.class, {secondary: props.color === 'secondary'}]} onClick={() => props.onDelete()}>
+    <button
+      class={["chip", props.class, { secondary: props.color === "secondary" }]}
+      onClick={() => props.onDelete()}
+    >
       {props.label} <ClearIcon />
     </button>
   );
@@ -282,8 +285,29 @@ function FormGroup() {
 function FormControlLabel() {
   return <div></div>;
 }
-function Checkbox() {
-  return <div></div>;
+function Checkbox(
+  props: ParentProps<{
+    checked?: boolean;
+    onChange?: (
+      e: Event & {
+        currentTarget: HTMLInputElement;
+        target: HTMLInputElement;
+      },
+    ) => void;
+    name?: string
+  }>,
+) {
+  return (
+    <label>
+      <input
+        type="checkbox"
+        name={props.name}
+        checked={props.checked}
+        onChange={e => props.onChange?.(e)}
+      />
+      {props.children}
+    </label>
+  );
 }
 
 function UpdateDisabledIcon() {
