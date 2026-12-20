@@ -10,7 +10,7 @@ import {
   TextField,
 } from "../styleguide";
 import styles from "./EditCategoryDrawer.module.css";
-import { useGetSubscriptions, useSetSubscriptions } from "../primitives/db";
+import { getSubscriptions, useSetSubscriptions } from "../primitives/db";
 import { useSearchParams } from "@solidjs/router";
 import { categoryToEdit, setCategoryToEdit } from "../state";
 import { CategoryDb } from "../model";
@@ -18,14 +18,13 @@ import { CategoryDb } from "../model";
 export default function EditCategoryDrawer() {
   const [, setSearchParams] = useSearchParams();
 
-  const subscriptionsQuery = useGetSubscriptions();
   const mutation = useSetSubscriptions();
 
   const [deletedCategory, setDeletedCategory] = createSignal<CategoryDb | null>(null);
 
   const updateCategory = () => {
     const cat = categoryToEdit();
-    const subscriptions = subscriptionsQuery() ?? { categories: [] };
+    const subscriptions = getSubscriptions() ?? { categories: [] };
     if (!cat) {
       return;
     }
@@ -47,7 +46,7 @@ export default function EditCategoryDrawer() {
   };
 
   const deleteCategory = () => {
-    const subscriptions = subscriptionsQuery();
+    const subscriptions = getSubscriptions();
     if (!subscriptions) {
       return;
     }
@@ -73,7 +72,7 @@ export default function EditCategoryDrawer() {
   };
 
   const undeleteCategory = () => {
-    const subscriptions = subscriptionsQuery();
+    const subscriptions = getSubscriptions();
     if (subscriptions) {
       mutation({
         ...subscriptions,

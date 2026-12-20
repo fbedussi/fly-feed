@@ -1,5 +1,5 @@
 import { Article } from "../model";
-import { useDeleteArticle, useGetSubscriptions, useSaveArticle } from "../primitives/db";
+import { useDeleteArticle, getSubscriptions, useSaveArticle } from "../primitives/db";
 import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
 import {
   Card,
@@ -18,13 +18,11 @@ export default function (props: {
   categoryId: string;
   isNew?: boolean;
 }) {
-  const subscriptions = useGetSubscriptions();
-
   const getSiteName = () =>
-    useGetSitesFromSubscriptions(subscriptions()).find(({ id }) => id === props.siteId)?.title;
+    useGetSitesFromSubscriptions(getSubscriptions()).find(({ id }) => id === props.siteId)?.title;
 
   const getCategoryName = (categoryId: string) => {
-    return subscriptions()?.categories.find(({ id }) => id === categoryId)?.name;
+    return getSubscriptions()?.categories.find(({ id }) => id === categoryId)?.name;
   };
 
   const saveArticleMutation = useSaveArticle();
@@ -35,13 +33,10 @@ export default function (props: {
       <Card class={styles.card}>
         <CardContent class={styles.cardContent}>
           <div class={styles.categoryName}>
-            {getCategoryName(props.categoryId)}/{getSiteName()}{" "}
-            {props.isNew && (
-                <NewIcon />
-            )}
+            {getCategoryName(props.categoryId)}/{getSiteName()} {props.isNew && <NewIcon />}
           </div>
           <a href={props.article.link} target="_blank" class={styles.title}>
-              {props.article.title}
+            {props.article.title}
           </a>
           <div class={styles.date}>
             {new Date(props.article.isoDate).toLocaleString(navigator.language, {

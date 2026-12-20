@@ -12,7 +12,7 @@ import {
 import { useSearchParams } from "@solidjs/router";
 import ArticleCard from "./ArticleCard";
 import { Chip } from "../styleguide";
-import { useGetSavedArticles, useGetSubscriptions } from "../primitives/db";
+import { useGetSavedArticles, getSubscriptions } from "../primitives/db";
 import { onSwipe } from "../libs/swipe";
 import { createVirtualList } from "@solid-primitives/virtual";
 import LoadinPage from "../routes/Loading";
@@ -20,11 +20,9 @@ import LoadinPage from "../routes/Loading";
 export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const subscriptions = useGetSubscriptions();
-
   const getSelectedCategoryName = () => {
     const selectedCategoryId = searchParams.category;
-    return subscriptions()?.categories.find(({ id }) => id === selectedCategoryId)?.name;
+    return getSubscriptions()?.categories.find(({ id }) => id === selectedCategoryId)?.name;
   };
 
   createEffect(
@@ -38,7 +36,7 @@ export default function Main() {
 
   const getSelectedSiteName = () => {
     const selectedSiteId = searchParams.site,
-      sites = subscriptions()?.categories.flatMap(({ sites }) => sites),
+      sites = getSubscriptions()?.categories.flatMap(({ sites }) => sites),
       site = sites?.find(({ id }) => id === selectedSiteId);
     return site?.title;
   };

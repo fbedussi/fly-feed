@@ -7,7 +7,7 @@ import { action, createMemo, createSignal } from "solid-js";
 
 const SUBSCRIPTIONS_COLLECTION_NAME = "subscriptions";
 
-const getSubscriptions = async (userId?: string) => {
+const _getSubscriptions = async (userId?: string) => {
   if (!userId) {
     return;
   }
@@ -18,17 +18,13 @@ const getSubscriptions = async (userId?: string) => {
 
 const [subscriptionsVersion, bumpSubscriptions] = createSignal(0);
 
-const subscriptions = createMemo(async () => {
+export const getSubscriptions = createMemo(async () => {
   subscriptionsVersion(); // bump version to invalidate the cache
   const userId = user()?.id;
   if (userId) {
-    return getSubscriptions(userId);
+    return _getSubscriptions(userId);
   }
 });
-
-export const useGetSubscriptions = () => {
-  return subscriptions;
-};
 
 const setSubscriptions = async (userId: string, subscriptions: SubscriptionsDb) => {
   return await setDoc(doc(db, SUBSCRIPTIONS_COLLECTION_NAME, userId), {

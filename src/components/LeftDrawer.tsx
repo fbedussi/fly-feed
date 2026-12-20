@@ -5,15 +5,14 @@ import Category from "./Category";
 import styles from "./LeftDrawer.module.css";
 import Site from "./Site";
 import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
-import { useGetSubscriptions } from "../primitives/db";
+import { getSubscriptions } from "../primitives/db";
 import { onSwipe } from "../libs/swipe";
 
 export default function LeftDrawer() {
   const [searchTerm, setSearchTerm] = createSignal("");
-  const subscriptionsQuery = useGetSubscriptions();
 
   const getSitesThatMatchSearchTerm = () =>
-    useGetSitesFromSubscriptions(subscriptionsQuery()).filter(({ title }) =>
+    useGetSitesFromSubscriptions(getSubscriptions()).filter(({ title }) =>
       title.toLowerCase().includes(searchTerm().toLowerCase()),
     );
 
@@ -65,7 +64,7 @@ export default function LeftDrawer() {
                 </IconButton>
               </div>
               <ul>
-                <For each={subscriptionsQuery()?.categories.filter(({ deleted }) => !deleted)}>
+                <For each={getSubscriptions()?.categories.filter(({ deleted }) => !deleted)}>
                   {(category) => <Category category={category} />}
                 </For>
               </ul>

@@ -1,4 +1,4 @@
-import { Component, For, Show } from "solid-js";
+import { For, Show } from "solid-js";
 import { CategoryDb } from "../model";
 import {
   AddIcon,
@@ -17,7 +17,7 @@ import { useSearchParams } from "@solidjs/router";
 import styles from "./Category.module.css";
 import { articles, setCategoryToEdit, setSiteToEdit } from "../state";
 import {
-  useGetSubscriptions,
+  getSubscriptions,
   useSetSubscriptions,
   useSetSubscriptionsLoading,
 } from "../primitives/db";
@@ -33,7 +33,6 @@ export default function Category(props: { category: CategoryDb & { draft?: boole
   const getNumberOfNewArticles = () =>
     articles().filter(({ isNew, categoryId }) => isNew && categoryId === props.category.id).length;
 
-  const subscriptionsQuery = useGetSubscriptions();
   const mutation = useSetSubscriptions();
   const isLoading = useSetSubscriptionsLoading();
 
@@ -65,7 +64,7 @@ export default function Category(props: { category: CategoryDb & { draft?: boole
             e.preventDefault();
             const dragData = JSON.parse(e.dataTransfer?.getData("text/plain") || "{}");
 
-            const subscriptions = subscriptionsQuery();
+            const subscriptions = getSubscriptions();
             if (!subscriptions) {
               throw new Error("no subscriptions");
             }
@@ -91,20 +90,16 @@ export default function Category(props: { category: CategoryDb & { draft?: boole
 
             mutation(updatedData);
           }}
-          class={[styles.categoryButton, { [styles.open]: isOpen() }]}
-          // sx={{
-          //   opacity: props.category.muted ? 0.5 : 1,
-          // }}
+          class={[
+            styles.categoryButton,
+            { [styles.open]: isOpen(), [styles.muted]: props.category.muted },
+          ]}
         >
           {isOpen() ? <FolderOpenIcon /> : <FolderIcon />}
 
           {props.category.muted && <UpdateDisabledIcon />}
 
-          <Badge
-            badgeContent={getNumberOfNewArticles()}
-            // color="primary"
-            // sx={{ maxWidth: isOpen() ? 'calc(100% - 10rem)' : 'calc(100% - 3rem)' }}
-          >
+          <Badge badgeContent={getNumberOfNewArticles()}>
             <div class="textEllipsis">{props.category.name}</div>
           </Badge>
 

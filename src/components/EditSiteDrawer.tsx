@@ -10,7 +10,7 @@ import {
   TextField,
 } from "../styleguide";
 import styles from "./EditSiteDrawer.module.css";
-import { useGetSubscriptions, useSetSubscriptions } from "../primitives/db";
+import { getSubscriptions, useSetSubscriptions } from "../primitives/db";
 import { useSearchParams } from "@solidjs/router";
 import { setSiteToEdit, siteToEdit } from "../state";
 import { SiteDb } from "../model";
@@ -18,7 +18,6 @@ import { SiteDb } from "../model";
 export default function EditSiteDrawer() {
   const [, setSearchParams] = useSearchParams();
 
-  const subscriptionsQuery = useGetSubscriptions();
   const mutation = useSetSubscriptions();
 
   const [deletedSite, setDeletedSite] = createSignal<(SiteDb & { categoryId?: string }) | null>(
@@ -31,7 +30,7 @@ export default function EditSiteDrawer() {
       throw new Error("missing siteToEdit");
     }
 
-    const subscriptions = subscriptionsQuery();
+    const subscriptions = getSubscriptions();
     if (!subscriptions) {
       throw new Error("no subscriptionsQuery.data");
     }
@@ -98,7 +97,7 @@ export default function EditSiteDrawer() {
     siteId?: string;
     deleted: boolean;
   }) => {
-    const subscriptions = subscriptionsQuery();
+    const subscriptions = getSubscriptions();
     if (!subscriptions) {
       throw new Error("no subscriptionsQuery.data");
     }
@@ -124,7 +123,7 @@ export default function EditSiteDrawer() {
   };
 
   const deleteSite = () => {
-    const subscriptions = subscriptionsQuery();
+    const subscriptions = getSubscriptions();
     if (!subscriptions) {
       return;
     }
@@ -147,7 +146,7 @@ export default function EditSiteDrawer() {
   };
 
   const undeleteSite = () => {
-    const subscriptions = subscriptionsQuery();
+    const subscriptions = getSubscriptions();
     if (!subscriptions) {
       return;
     }
@@ -296,4 +295,4 @@ export default function EditSiteDrawer() {
       />
     </>
   );
-};
+}

@@ -5,8 +5,8 @@ import { articles, MAX_ERRORS, setArticles, setScrollToTop, showScrollToTop } fr
 
 import { AutorenewIcon, Fab, KeyboardArrowUpIcon } from "../styleguide";
 import openDb from "../cache";
-import { useGetSubscriptions } from "../primitives/db";
-import styles from './UpdateButton.module.css'
+import { getSubscriptions, useSetSubscriptions } from "../primitives/db";
+import styles from "./UpdateButton.module.css";
 
 const sanitizeContent = (content = "") => {
   const images = content.match(/<img.+>/g) || undefined;
@@ -22,7 +22,7 @@ const sanitizeContent = (content = "") => {
 export default function UpdateButton() {
   const [updating, setUpdating] = createSignal(false);
 
-  const subscriptionsQuery = useGetSubscriptions();
+  const mutation = useSetSubscriptions();
 
   return (
     <Fab
@@ -36,8 +36,7 @@ export default function UpdateButton() {
 
         setUpdating(true);
 
-        const subscriptions = subscriptionsQuery();
-        const sites = useGetSitesFromSubscriptions(subscriptions, true);
+        const sites = useGetSitesFromSubscriptions(getSubscriptions(), true);
         const sitesToFetch = sites.filter(({ xmlUrl, errorTimestamps }) => {
           const lastErrorIsoDate = errorTimestamps.at(-1);
           const lastErrorTimestamp = lastErrorIsoDate && new Date(lastErrorIsoDate).getTime();
@@ -59,7 +58,7 @@ export default function UpdateButton() {
                   starred: false,
                 },
               })) as FetchOk[];
-            } catch (e) {
+            } catch (_) {
               return {
                 categoryId,
                 siteId: id,
@@ -81,31 +80,32 @@ export default function UpdateButton() {
                 ...sanitizeContent(articleData.article.content),
               },
             }));
-          // const errors = updates.filter(isKo);
+          const errors = updates.filter(isKo);
 
-          // if (errors.length && subscriptions) {
-          //   mutation.mutate({
-          //     ...subscriptions,
-          //     categories: subscriptions.categories.map((category) =>
-          //       errors.some(({ categoryId }) => categoryId === category.id)
-          //         ? {
-          //             ...category,
-          //             sites: category.sites.map((site) => {
-          //               const errorTimestamp = errors.find(
-          //                 ({ siteId }) => siteId === site.id,
-          //               )?.errorTimestamp;
-          //               return {
-          //                 ...site,
-          //                 errorTimestamps: errorTimestamp
-          //                   ? site.errorTimestamps.concat(errorTimestamp)
-          //                   : site.errorTimestamps,
-          //               };
-          //             }),
-          //           }
-          //         : category,
-          //     ),
-          //   });
-          // }
+          const subscriptions = getSubscriptions();
+          if (errors.length && subscriptions) {
+            mutation({
+              ...subscriptions,
+              categories: subscriptions.categories.map((category) =>
+                errors.some(({ categoryId }) => categoryId === category.id)
+                  ? {
+                      ...category,
+                      sites: category.sites.map((site) => {
+                        const errorTimestamp = errors.find(
+                          ({ siteId }) => siteId === site.id,
+                        )?.errorTimestamp;
+                        return {
+                          ...site,
+                          errorTimestamps: errorTimestamp
+                            ? site.errorTimestamps.concat(errorTimestamp)
+                            : site.errorTimestamps,
+                        };
+                      }),
+                    }
+                  : category,
+              ),
+            });
+          }
 
           const oldArticles = articles().map((oldArticle) => ({
             ...oldArticle,
@@ -134,7 +134,7 @@ export default function UpdateButton() {
       {showScrollToTop() ? (
         <KeyboardArrowUpIcon />
       ) : (
-        <AutorenewIcon class={{[styles.spinning]: updating()}}/>
+        <AutorenewIcon class={{ [styles.spinning]: updating() }} />
       )}
     </Fab>
   );
