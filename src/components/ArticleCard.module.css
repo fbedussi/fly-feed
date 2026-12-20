@@ -44,6 +44,7 @@
   line-height: 1.2;
   overflow: hidden;
   position: relative;
+  flex-shrink: 0;
 }
 
 .title::after {

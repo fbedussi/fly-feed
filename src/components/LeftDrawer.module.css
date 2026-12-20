@@ -44,6 +44,8 @@
     z-index: initial;
     resize: horizontal;
     height: 100% !important;
+    border-right: solid 1px var(--color-border);
+    border-radius: 0 !important;
   }
 
   .closeButtonWrapper {

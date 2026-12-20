@@ -1,8 +1,6 @@
-import { Accessor } from "solid-js";
-
 import { logoutBe } from "../backend/login";
 import { setUser } from "../state";
-import { Button, Modal } from "../styleguide";
+import { Button } from "../styleguide";
 import styles from "./LogoutModal.module.css";
 
 const logout = () =>
@@ -19,33 +17,26 @@ const logout = () =>
       alert(error.message);
     });
 
-export default function LogoutModal(props: { open: Accessor<boolean>; handleClose: () => void }) {
+export default function LogoutModal() {
   return (
-    <Modal
-      open={props.open()}
-      // onClose={props.handleClose}
-    >
-      {/* <Paper sx={{
-        position: "absolute",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        width: 'min(400px, 90%)',
-        p: 4,
-      }}> */}
-      <div /* sx={{ mb: 2 }} */>Are you sure you want to logout?</div>
-      <div class={styles.buttons}>
-        <Button
-          onClick={() => {
-            logout().then(() => props.handleClose());
-          }}
-        >
-          Yes
-        </Button>
+    <dialog id="logout-modal" closedby="any">
+      <div class={styles.container}>
+        <div>Are you sure you want to logout?</div>
+        <div class={styles.buttons}>
+          <Button
+            command="close"
+            commandfor="logout-modal"
+            onClick={logout}
+            class="text"
+          >
+            Yes
+          </Button>
 
-        <Button /* variant="contained" */ onClick={props.handleClose}>Cancel</Button>
+          <Button command="close" commandfor="logout-modal" /* variant="contained" */>
+            Cancel
+          </Button>
+        </div>
       </div>
-      {/* </Paper> */}
-    </Modal>
+    </dialog>
   );
 }

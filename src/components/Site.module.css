@@ -12,6 +12,10 @@
   width: 100%;
   gap: .75rem;
   opacity: 1;
+
+  &:hover {
+    background-color: var(--color-lightgrey);
+  }
 }
 
 .siteButton {
@@ -39,6 +43,7 @@
   display: flex;
   flex: 1;
   justify-content: end;
+  height: 2.5rem;
 }
 
 .withErrors {

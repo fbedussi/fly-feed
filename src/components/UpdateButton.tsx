@@ -5,7 +5,8 @@ import { articles, MAX_ERRORS, setArticles, setScrollToTop, showScrollToTop } fr
 
 import { AutorenewIcon, Fab, KeyboardArrowUpIcon } from "../styleguide";
 import openDb from "../cache";
-import { useGetSubscriptions, useSetSubscriptions } from "../primitives/db";
+import { useGetSubscriptions } from "../primitives/db";
+import styles from './UpdateButton.module.css'
 
 const sanitizeContent = (content = "") => {
   const images = content.match(/<img.+>/g) || undefined;
@@ -22,16 +23,10 @@ export default function UpdateButton() {
   const [updating, setUpdating] = createSignal(false);
 
   const subscriptionsQuery = useGetSubscriptions();
-  // const mutation = useSetSubscriptions();
 
   return (
     <Fab
       color={showScrollToTop() ? "secondary" : "primary"}
-      // sx={{
-      //   position: 'fixed',
-      //   bottom: '1rem',
-      //   right: '1rem',
-      // }}
       disabled={updating()}
       onClick={() => {
         if (showScrollToTop()) {
@@ -139,14 +134,7 @@ export default function UpdateButton() {
       {showScrollToTop() ? (
         <KeyboardArrowUpIcon />
       ) : (
-        <AutorenewIcon
-        // sx={{
-        //   animationName: updating() ? 'spin' : 'none',
-        //   animationDuration: '3000ms',
-        //   animationIterationCount: 'infinite',
-        //   animationTimingFunction: 'linear',
-        // }}
-        />
+        <AutorenewIcon class={{[styles.spinning]: updating()}}/>
       )}
     </Fab>
   );

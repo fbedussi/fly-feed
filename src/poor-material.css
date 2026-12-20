@@ -4,11 +4,13 @@
     --color-success: #2e7d32;
     --color-error: red;
     --color-text-on-primary: white;
+    --color-text-on-secondary: white;
     --color-text-on-error: white;
     --color-text: rgba(0, 0, 0, 0.6);
     --color-background: white;
     --color-background-highlight: lightgrey;
     --color-grey: grey;
+    --color-lightgrey: lightgray;
     --color-border: lightgrey;
     --form-el-y-padding: 1rem;
     --form-el-x-padding: 1rem;
@@ -257,7 +259,8 @@ fieldset {
 }
 
 .fab {
-    --background-color: var(--color-secondary);
+    --background-color: var(--color-primary);
+    --color: var(--color-text-on-primary);
     background-color: var(--background-color);
     position: fixed;
     z-index: 1;
@@ -269,7 +272,7 @@ fieldset {
     width: 3.25rem;
     height: 3.25rem;
     border-radius: 3rem;
-    color: white;
+    color: var(--color);
     box-shadow:
         rgba(0, 0, 0, 0.2) 0px 3px 5px -1px,
         rgba(0, 0, 0, 0.14) 0px 6px 10px 0px,
@@ -279,6 +282,11 @@ fieldset {
     &:hover,
     &:active {
         background-color: color-mix(in oklab, var(--background-color), black 5%);
+    }
+
+    &.secondary {
+        --background-color: var(--color-secondary);
+        --color: var(var(--color-text-on-secondary))
     }
 }
 
@@ -400,13 +408,12 @@ body:has(.top-app-bar) {
 dialog {
     position: fixed;
     inset: 0;
-    margin: 0;
-    border: solid 2px var(--color-border);
     padding: var(--dialog-padding);
     background-color: var(--color-background);
     border-radius: var(--border-radius);
+    border: none;
     z-index: 20;
-
+    margin: auto;
     transition:
         transform 0.5s ease-out,
         display 0.5s allow-discrete,
@@ -417,6 +424,7 @@ dialog {
 
     &.drawer {
         transition-duration: .25s;
+        margin: 0;
 
         &.left,
         &.right {
@@ -424,7 +432,6 @@ dialog {
             max-width: 90%;
             height: 100dvh;
             max-height: none;
-            border-color: transparent;
         }
 
         &.left {
@@ -447,7 +454,6 @@ dialog {
             width: 100%;
             max-width: none;
             max-height: 80%;
-            border-color: transparent;
             border-radius: 0 0 var(--border-radius) var(--border-radius);
             transform: translate(0, -100%);
         }
@@ -629,7 +635,6 @@ option:checked {
 }
 
 .chip {
-
     border: solid 1px var(--color-primary);
     border-radius: 4rem;
     color: var(--color-primary);

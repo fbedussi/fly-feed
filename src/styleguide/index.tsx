@@ -26,6 +26,8 @@ function Button(
         target: Element;
       },
     ) => void;
+    command?: "close" | "show-modal";
+    commandfor?: string;
   }>,
 ) {
   return (
@@ -33,23 +35,28 @@ function Button(
       onClick={(e) => props.onClick?.(e)}
       type={props.type ?? "button"}
       class={["btn", props.class]}
+      command={props.command}
+      commandfor={props.commandfor}
     >
       {props.children}
     </button>
   );
 }
 
-function Toolbar() {
-  return <div></div>;
-}
-
 function Typography(props: ParentProps<{ class?: string; color?: string }>) {
   return <div class={props.class}>{props.children}</div>;
 }
 
-function AutorenewIcon() {
+function AutorenewIcon(
+  props: ParentProps<{ class?: JSX.ElementAttributes<HTMLElement>["class"] }>,
+) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" data-testid="AutorenewIcon" class="icon">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      data-testid="AutorenewIcon"
+      class={["icon", props.class]}
+    >
       <path d="M0 0h24v24H0z" fill="none" />
       <path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z" />
     </svg>
@@ -67,10 +74,6 @@ function CloseIcon() {
       <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
     </svg>
   );
-}
-
-function SettingsIcon() {
-  return <div>SettingsIcon</div>;
 }
 
 function AddIcon() {
@@ -118,7 +121,7 @@ function Fab(
   props: ParentProps<{ color?: "primary" | "secondary"; disabled?: boolean; onClick?: () => void }>,
 ) {
   return (
-    <button class="fab" disabled={props.disabled} onClick={() => props.onClick?.()}>
+    <button class={["fab", {secondary: props.color === 'secondary'}]} disabled={props.disabled} onClick={() => props.onClick?.()}>
       {props.children}
     </button>
   );
@@ -153,14 +156,6 @@ function FileUploadIcon() {
       <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" />
     </svg>
   );
-}
-
-function Input() {
-  return <div></div>;
-}
-
-function Divider() {
-  return <br />;
 }
 
 function Badge(props: ParentProps<{ badgeContent?: string | number }>) {
@@ -226,10 +221,6 @@ function CardContent(props: ParentProps<{ class?: string }>) {
   return <div class={props.class}>{props.children}</div>;
 }
 
-function CardActions() {
-  return <div></div>;
-}
-
 function Link(
   props: ParentProps<{
     class?: string;
@@ -242,10 +233,6 @@ function Link(
       {props.children}
     </a>
   );
-}
-
-function SaveIcon() {
-  return <div>SaveIcon</div>;
 }
 
 function Chip(
@@ -278,13 +265,6 @@ function LinearProgress() {
   return <progress />;
 }
 
-function FormGroup() {
-  return <div></div>;
-}
-
-function FormControlLabel() {
-  return <div></div>;
-}
 function Checkbox(
   props: ParentProps<{
     checked?: boolean;
@@ -294,7 +274,7 @@ function Checkbox(
         target: HTMLInputElement;
       },
     ) => void;
-    name?: string
+    name?: string;
   }>,
 ) {
   return (
@@ -303,7 +283,7 @@ function Checkbox(
         type="checkbox"
         name={props.name}
         checked={props.checked}
-        onChange={e => props.onChange?.(e)}
+        onChange={(e) => props.onChange?.(e)}
       />
       {props.children}
     </label>
@@ -319,7 +299,12 @@ function UpdateDisabledIcon() {
 }
 
 function KeyboardArrowUpIcon() {
-  return <div>KeyboardArrowUpIcon</div>;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" data-testid="KeyboardArrowUpIcon" class="icon">
+      <path d="M0 0h24v24H0z" fill="none" />
+      <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+    </svg>
+  );
 }
 
 function StarIcon() {
@@ -372,12 +357,10 @@ export {
   AppBar,
   Button,
   IconButton,
-  Toolbar,
   Typography,
   AutorenewIcon,
   Drawer,
   CloseIcon,
-  SettingsIcon,
   AddIcon,
   TextField,
   CircularProgress,
@@ -386,8 +369,6 @@ export {
   Modal,
   FileUploadIcon,
   FileDownloadIcon,
-  Input,
-  Divider,
   Badge,
   ExpandMoreIcon,
   ExpandLessIcon,
@@ -397,14 +378,10 @@ export {
   DeleteIcon,
   Card,
   CardContent,
-  CardActions,
   Link,
-  SaveIcon,
   Chip,
   ClearIcon,
   LinearProgress,
-  FormGroup,
-  FormControlLabel,
   Checkbox,
   UpdateDisabledIcon,
   KeyboardArrowUpIcon,

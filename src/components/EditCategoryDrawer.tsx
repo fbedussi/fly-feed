@@ -25,8 +25,8 @@ export default function EditCategoryDrawer() {
 
   const updateCategory = () => {
     const cat = categoryToEdit();
-    const subscriptions = subscriptionsQuery();
-    if (!subscriptions || !cat) {
+    const subscriptions = subscriptionsQuery() ?? { categories: [] };
+    if (!cat) {
       return;
     }
 
@@ -203,4 +203,4 @@ export default function EditCategoryDrawer() {
       />
     </>
   );
-};
+}

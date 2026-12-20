@@ -1,11 +1,4 @@
-import {
-  For,
-  createEffect,
-  createMemo,
-  createSignal,
-  onSettled,
-  Loading,
-} from "solid-js";
+import { For, createEffect, createMemo, createSignal, onSettled, Loading } from "solid-js";
 
 import styles from "./Main.module.css";
 import {
@@ -97,7 +90,7 @@ export default function Main() {
       .sort((a1, a2) => isoDateTime(a2.article.isoDate) - isoDateTime(a1.article.isoDate)),
   );
 
-  let scrollTargetElement: HTMLElement | undefined;
+  let scrollTargetElement: HTMLDivElement | undefined;
 
   createEffect(
     () => [scrollToTop(), scrollTargetElement],
@@ -145,18 +138,21 @@ export default function Main() {
     return () => observer.disconnect();
   });
 
-  const openLeftDrawerOnSwipe = onSwipe((direction) => {
-    if (direction === "right") {
-      leftDrawerEl()?.showModal();
-    }
-  });
-
   const [virtual, onListScroll] = createVirtualList({
     items: () => getFilteredArticles(),
     rootHeight,
     rowHeight: 300,
     overscanCount: 1,
   });
+
+  const onScroll = (e: Event & { currentTarget: HTMLDivElement }) => {
+    if (e.currentTarget?.scrollTop > 1000) {
+      setShowScrollToTop(true);
+    } else {
+      setShowScrollToTop(false);
+    }
+    onListScroll(e);
+  };
 
   // virtual() re-slices visibleItems (and builds an offsets array nothing
   // reads) on every call, and it is read from several reactive sites. Share
@@ -178,18 +174,12 @@ export default function Main() {
   return (
     <Loading fallback={<LoadinPage />}>
       <main
-        ref={(el) => {
-          scrollTargetElement = el;
-          openLeftDrawerOnSwipe(el);
-        }}
-        class={styles.main}
-        onScroll={(e) => {
-          if (e.currentTarget.scrollTop > 1000) {
-            setShowScrollToTop(true);
-          } else {
-            setShowScrollToTop(false);
+        ref={onSwipe((direction) => {
+          if (direction === "right") {
+            leftDrawerEl()?.showModal();
           }
-        }}
+        })}
+        class={styles.main}
       >
         {(!!getSelectedCategoryName() || getSelectedSiteName()) && (
           <div class={styles.selectionChips}>
@@ -199,7 +189,7 @@ export default function Main() {
                 label={getSelectedCategoryName()}
                 color="primary"
                 onDelete={() => {
-                  setSearchParams({ category: undefined }, { replace: true });
+                  setSearchParams({ category: undefined, site: undefined }, { replace: true });
                 }}
               />
             )}
@@ -218,8 +208,12 @@ export default function Main() {
         {/* min-height: 0 lets this flex item shrink below its content; without
             it the list track (items x rowHeight) forces the container's height,
             rootHeight follows suit and the virtual window becomes every item */}
-        <div ref={container} style={{ flex: 1, "min-height": 0}}>
-          <div style={{ overflow: "auto", height: "100%" }} onScroll={onListScroll}>
+        <div ref={container} style={{ flex: 1, "min-height": 0 }}>
+          <div
+            style={{ overflow: "auto", height: "100%" }}
+            onScroll={onScroll}
+            ref={scrollTargetElement}
+          >
             <div
               style={{
                 position: "relative",
@@ -247,4 +241,4 @@ export default function Main() {
       </main>
     </Loading>
   );
-};
+}
