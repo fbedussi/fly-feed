@@ -1,0 +1,16 @@
+.rightDrawerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.closeButtonWrapper {
+  display: flex;
+  justify-content: end;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}

@@ -1,0 +1,40 @@
+.progressContainer {
+  width: 100%;
+  padding: 1rem;
+}
+
+.container {
+  display: flex;
+  justify-content: flex-start;
+  position: relative;
+  text-decoration: none;
+  width: 100%;
+  text-align: left;
+  flex-direction: column;
+  align-items: start;
+  border: solid 1px lightgray;
+}
+
+.categoryButton {
+  width: 100%;
+  gap: 1rem;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+}
+
+.categoryButton.open {
+  background-color: #777;
+  color: white;
+}
+
+.categoryButton.open:hover {
+  color: black;
+}
+
+.buttons {
+  display: flex;
+  flex: 1;
+  justify-content: end;
+}

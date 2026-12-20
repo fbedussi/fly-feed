@@ -1,0 +1,74 @@
+export const data = {
+  items: [
+    {
+      link: "https://calendar.perfplanet.com/2026/the-web-got-faster-geography-still-matters/",
+      title: "The Web Got Faster. Geography Still Matters.",
+      content:
+        "Five years later In 2021, I wrote about web performance, Core Web Vitals and vanity metrics. One of the things I found while looking at the most popular websites in Nigeria was that 33% had a Largest Contentful Paint (LCP) of over five seconds for their origins. I also mentioned a rendering test I did [&#8230;]",
+      isoDate: "2026-12-12T03:52:40.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/is-google-tag-manager-slowing-down-your-website/",
+      title: "Is Google Tag Manager slowing down your website?",
+      content:
+        "Developers argue:&#8220;GTM is to blame for everything. If we turn it off, we&#8217;ll have a score of 95 in Lighthouse.&#8221; Analysts object:&#8220;Don&#8217;t exaggerate. GTM is asynchronous and doesn&#8217;t block the user in any way.&#8221; You hear this passionate exchange over and over again in teams and agencies. Developers blame the slow website on analysts, analysts [&#8230;]",
+      isoDate: "2026-12-11T02:32:17.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/speed-is-not-enough/",
+      title: "Speed is not enough",
+      content:
+        "A Fast Page Is Not the Whole Experience A product page appears quickly, its layout stays stable, and the buttons respond without delay. From a technical performance perspective, everything looks good. Yet a shopper navigating with a keyboard cannot complete the checkout, while another visitor struggles to find the information they need. The page may [&#8230;]",
+      isoDate: "2026-12-10T04:49:36.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/putting-field-data-within-reach/",
+      title: "Putting Field Data Within Reach",
+      content:
+        "A few years ago I commissioned a custom guitar. The builder (aka luthier) was a complete stranger who lived in a city I&#8217;ve never been to, and I paid him thousands of dollars to make a guitar that I couldn&#8217;t try beforehand (crazy, right?). All I had to go on were some reviews and his [&#8230;]",
+      isoDate: "2026-12-09T05:55:41.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/server-aware-declarative-partial-updates/",
+      title: "Server-aware declarative partial updates",
+      content:
+        "Declarative partial updates let browsers update specific regions of a page using HTML sent by the server, without a client-side framework. In this article, we&#8217;ll combine them with a header the browser already sends, so that the same URL returns either the full page or just the part that changed, depending on how it was [&#8230;]",
+      isoDate: "2026-12-08T04:44:21.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/tuppence-devtools-web-components/",
+      title: "Chrome DevTools Performance Tracks for Web Components",
+      content:
+        "When I&#8217;m staring at a slow page, I usually open the Performance panel in Chrome DevTools and record a profile, click around and use the page and then look over the results in the timeline view, where I study the different tracks for network requests and for the main thread, to see if I can [&#8230;]",
+      isoDate: "2026-12-07T03:19:06.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/event-timing-208-ms-click-webmcp/",
+      title: "Event Timing saw a 208 ms click. WebMCP left zero entries.",
+      content:
+        "I put 210 ms of work in a button&#8217;s click handler and clicked it with Playwright. Chrome, Firefox and WebKit each recorded a 208 ms click. Then I gave a page in Chrome another way to do slow work. With WebMCP enabled, I could call a function registered by the page or ask the browser [&#8230;]",
+      isoDate: "2026-12-06T02:54:56.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/devtools-papercuts/",
+      title: "DevTools trace papercuts you and your agent should know about",
+      content:
+        "As a performance engineer, I’ve seen tens of thousands of traces over the years. And yet I’ve been bitten by some, let’s call them quirks, that misguide you into fixing issues that aren’t performance issues. Not just me. Agents also run into this and claim performance improvements when, in reality, it&#8217;s just overhead from profiling. [&#8230;]",
+      isoDate: "2026-12-04T16:29:53.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/the-future-of-web-performance-11-questions-in-search-of-answers/",
+      title: "The future of web performance: 11 questions in search of answers",
+      content:
+        "At performance.now() last month, I said: “Every interesting, helpful, and important web performance development of the past sixteen years was driven by curious human beings who asked good questions.” I’m a curious person. I hope I ask good questions. This post contains a few of them. To be clear, I&#8217;m not going to answer any [&#8230;]",
+      isoDate: "2026-12-03T20:55:58.000Z",
+    },
+    {
+      link: "https://calendar.perfplanet.com/2026/welcome-to-the-ux-speed-museum/",
+      title: "Welcome to the UX Speed Museum",
+      content:
+        "Many of us have spent years trying to convince our organizations to invest in a strange tech field called &#8220;web performance&#8221;. The three-letter abbreviation soup is hard for the best of us to memorize and understand, and we hope that through numbers we will convince people to make the right decision. Being engineers, we believe [&#8230;]",
+      isoDate: "2026-12-02T18:49:59.000Z",
+    },
+  ],
+};

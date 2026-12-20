@@ -1,0 +1,55 @@
+.leftDrawer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  overflow: auto;
+  width: min(90vw, 30rem);
+}
+
+.leftDrawerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.closeButtonWrapper {
+  display: flex;
+  justify-content: end;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.subscriptions {
+  flex: 1;
+  overflow: auto;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+
+@media screen and (min-width: 1200px) {
+  .overlay {
+    display: none;
+  }
+
+  .leftDrawer {
+    position: static;
+    transform: none !important;
+    border-top: none;
+    z-index: initial;
+    resize: horizontal;
+  }
+
+  .closeButtonWrapper {
+    display: none;
+  }
+}

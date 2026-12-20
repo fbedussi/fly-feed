@@ -1,0 +1,16 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: auto;
+}
+
+.selectionChips {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1rem .5rem;
+}
+
+.chip {
+  max-width: 50%;
+}

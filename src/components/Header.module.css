@@ -1,0 +1,12 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  color: var(--color-primary);
+}
+
+@media screen and (min-width: 1200px) {
+  .menu-btn {
+    visibility: hidden;
+  }
+}
