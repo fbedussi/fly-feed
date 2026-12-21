@@ -15,6 +15,7 @@ import { Chip } from "../styleguide";
 import { onSwipe } from "../libs/swipe";
 import { createVirtualList } from "@solid-primitives/virtual";
 import LoadinPage from "../routes/Loading";
+import { SavedArticle } from "../model";
 
 export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -49,29 +50,42 @@ export default function Main() {
     },
   );
 
-  // parsing dates is only cheap the first time; keep timestamps around for
-  // re-sorts so the filter+sort stays light when the list re-runs
-  const isoDateTimes = new Map<string, number>();
-  const isoDateTime = (isoDate: string | undefined) => {
-    const key = isoDate || "";
-    let time = isoDateTimes.get(key);
-    if (time === undefined) {
-      time = new Date(isoDate || 0).getTime();
-      isoDateTimes.set(key, time);
-    }
-    return time;
-  };
+  const [numberOfCols, setNumberOfCols] = createSignal(1);
 
-  const getFilteredArticles = createMemo(() =>
-    getArticles()
+  const getFilteredArticles = createMemo(() => {
+    const filteredAndSortedArticles = getArticles()
       ?.filter(({ categoryId, siteId }) => {
         const categoryMatch = searchParams.category ? categoryId === searchParams.category : true;
         const siteMatch = searchParams.site ? siteId === searchParams.site : true;
 
         return categoryMatch && siteMatch;
       })
-      .sort((a1, a2) => isoDateTime(a2.article.isoDate) - isoDateTime(a1.article.isoDate)),
-  );
+      .sort((a1, a2) => {
+        const t1 = new Date(a1.article.isoDate || 0).getTime();
+        const t2 = new Date(a2.article.isoDate || 0).getTime();
+        return t2 - t1;
+      });
+
+    const cols = numberOfCols();
+    if (cols === 1) {
+      return filteredAndSortedArticles;
+    }
+
+    return filteredAndSortedArticles.reduce(
+      (result, item) => {
+        if (
+          result[result.length - 1].length !== 0 &&
+          result[result.length - 1].length % cols === 0
+        ) {
+          result.push([item]);
+        } else {
+          result[result.length - 1].push(item);
+        }
+        return result;
+      },
+      [[]] as SavedArticle[][],
+    );
+  });
 
   let scrollTargetElement: HTMLDivElement | undefined;
 
@@ -95,21 +109,15 @@ export default function Main() {
     scrollToTopWhenSelectionChanges,
   );
 
-  // TODO: handle multi column layout chunking the articles
-  const [colWidth, setColWidth] = createSignal(window.innerWidth);
   const [rootHeight, setRootHeight] = createSignal(0);
   const updateColWidth = () => {
     if (scrollTargetElement) {
-      const availableWidth = scrollTargetElement.clientWidth - 20;
-      const colWidth =
-        availableWidth < 700
-          ? window.innerWidth
-          : availableWidth < 1400
-            ? Math.floor(availableWidth / 2)
-            : Math.floor(availableWidth / 3);
-      setColWidth(colWidth);
+      const availableWidth = scrollTargetElement.clientWidth;
+      const numberOfCols = Math.ceil(availableWidth / 700);
+      setNumberOfCols(numberOfCols);
     }
   };
+
   onSettled(() => {
     const observer = new ResizeObserver(() => {
       updateColWidth();
@@ -211,7 +219,19 @@ export default function Main() {
                   top: `${virtualState().viewerTop}px`,
                 }}
               >
-                <For each={getVisibleItems()}>{(item) => <ArticleCard {...item} />}</For>
+                <For each={getVisibleItems()}>
+                  {(articlesChunk) =>
+                    Array.isArray(articlesChunk) ? (
+                      <div class={[styles.articlesRow, styles.listItem]}>
+                        <For each={articlesChunk}>{(article) => <ArticleCard {...article} />}</For>
+                      </div>
+                    ) : (
+                      <div class={[styles.articlesRow, styles.listItem]}>
+                        <ArticleCard {...articlesChunk} />
+                      </div>
+                    )
+                  }
+                </For>
               </div>
             </div>
           </div>

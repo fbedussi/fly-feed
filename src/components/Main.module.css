@@ -14,3 +14,21 @@
 .chip {
   max-width: 50%;
 }
+
+.listItem {
+  width: 100%;
+  height: 300px;
+
+  /* leave room for the shadow */
+  padding: 0.5rem 1rem;
+}
+
+.articlesRow {
+  display: flex;
+  
+  gap: 1rem;
+
+  > * {
+    flex: 1;
+  }
+}

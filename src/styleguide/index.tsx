@@ -217,7 +217,7 @@ function DeleteIcon() {
   );
 }
 
-function Card(props: ParentProps<{ class?: string }>) {
+function Card(props: ParentProps<{ class?: JSX.ElementAttributes<HTMLDivElement>['class'] }>) {
   return <div class={["card", props.class]}>{props.children}</div>;
 }
 
