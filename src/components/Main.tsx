@@ -145,21 +145,6 @@ export default function Main() {
     onListScroll(e);
   };
 
-  // virtual() re-slices visibleItems (and builds an offsets array nothing
-  // reads) on every call, and it is read from several reactive sites. Share
-  // one computation and gate it on the fields consumers actually use, so
-  // scrolling within the same window notifies nobody and <For> keeps its
-  // previous run instead of re-diffing the same items.
-  const virtualState = createMemo(() => ({ ...virtual(), items: getFilteredArticles() }), {
-    equals: (a, b) =>
-      a.items === b.items &&
-      a.firstIndex === b.firstIndex &&
-      a.lastIndex === b.lastIndex &&
-      a.containerHeight === b.containerHeight,
-  });
-
-  const getVisibleItems = createMemo(() => virtualState().visibleItems);
-
   let container!: HTMLDivElement;
 
   return (
@@ -196,12 +181,9 @@ export default function Main() {
             )}
           </div>
         )}
-        {/* min-height: 0 lets this flex item shrink below its content; without
-            it the list track (items x rowHeight) forces the container's height,
-            rootHeight follows suit and the virtual window becomes every item */}
-        <div ref={container} style={{ flex: 1, "min-height": 0 }}>
+        <div ref={container} class={styles.scrollContainer}>
           <div
-            style={{ overflow: "auto", height: "100%" }}
+            class={styles.scrollingElement}
             onScroll={onScroll}
             ref={scrollTargetElement}
           >
@@ -209,17 +191,17 @@ export default function Main() {
               style={{
                 position: "relative",
                 width: "100%",
-                height: `${virtualState().containerHeight}px`,
+                height: `${virtual().containerHeight}px`,
               }}
             >
               <div
                 style={{
                   position: "absolute",
                   width: "100%",
-                  top: `${virtualState().viewerTop}px`,
+                  top: `${virtual().viewerTop}px`,
                 }}
               >
-                <For each={getVisibleItems()}>
+                <For each={virtual().visibleItems}>
                   {(articlesChunk) =>
                     Array.isArray(articlesChunk) ? (
                       <div class={[styles.articlesRow, styles.listItem]}>
