@@ -37,11 +37,9 @@
 }
 
 .articlesRow {
-  display: flex;
-
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(var(--number-of-cols), 1fr);
   gap: 1rem;
-
-  >* {
-    flex: 1;
-  }
+  grid-template-rows: 100%
 }

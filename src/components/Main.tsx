@@ -114,6 +114,7 @@ export default function Main() {
     if (scrollTargetElement) {
       const availableWidth = scrollTargetElement.clientWidth;
       const numberOfCols = Math.ceil(availableWidth / 700);
+      scrollTargetElement.style.setProperty('--number-of-cols', numberOfCols.toString());
       setNumberOfCols(numberOfCols);
     }
   };

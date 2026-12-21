@@ -27,55 +27,53 @@ export default function (props: {
   };
 
   return (
-    <div class={styles.listItem}>
-      <Card class={styles.card}>
-        <CardContent class={styles.cardContent}>
-          <div class={styles.categoryName}>
-            {getCategoryName(props.categoryId)}/{getSiteName()} {props.isNew && <NewIcon />}
-          </div>
-          <a href={props.article.link} target="_blank" class={styles.title}>
-            {props.article.title}
-          </a>
-          <div class={styles.date}>
-            {new Date(props.article.isoDate).toLocaleString(navigator.language, {
-              weekday: "long",
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </div>
+    <Card class={styles.card}>
+      <CardContent class={styles.cardContent}>
+        <div class={styles.categoryName}>
+          {getCategoryName(props.categoryId)}/{getSiteName()} {props.isNew && <NewIcon />}
+        </div>
+        <a href={props.article.link} target="_blank" class={styles.title}>
+          {props.article.title}
+        </a>
+        <div class={styles.date}>
+          {new Date(props.article.isoDate).toLocaleString(navigator.language, {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </div>
+        <div
+          class={{
+            [styles.imageAndText]: true,
+            [styles.oneColumn]: !props.article.images?.length,
+          }}
+        >
           <div
-            class={{
-              [styles.imageAndText]: true,
-              [styles.oneColumn]: !props.article.images?.length,
-            }}
-          >
-            <div
-              class={styles.articleContent}
-              // oxlint-disable-next-line solid/no-innerhtml
-              innerHTML={props.article.content}
-            />
-            {!!props.article.images?.length && (
-              // oxlint-disable-next-line solid/no-innerhtml
-              <div class={styles.imageWrapper} innerHTML={props.article.images[0]} />
-            )}
-          </div>
-        </CardContent>
-        <div class={styles.cardActions}>
-          <Link href={props.article.link} target="_blank" class={styles.readMore}>
-            Read More
-          </Link>
-          {props.article.saved ? (
-            <IconButton color="primary" onClick={() => deleteArticleAction(props)}>
-              <StarIcon />
-            </IconButton>
-          ) : (
-            <IconButton color="primary" onClick={() => saveArticleAction(props)}>
-              <StarBorderIcon />
-            </IconButton>
+            class={styles.articleContent}
+            // oxlint-disable-next-line solid/no-innerhtml
+            innerHTML={props.article.content}
+          />
+          {!!props.article.images?.length && (
+            // oxlint-disable-next-line solid/no-innerhtml
+            <div class={styles.imageWrapper} innerHTML={props.article.images[0]} />
           )}
         </div>
-      </Card>
-    </div>
+      </CardContent>
+      <div class={styles.cardActions}>
+        <Link href={props.article.link} target="_blank" class={styles.readMore}>
+          Read More
+        </Link>
+        {props.article.saved ? (
+          <IconButton color="primary" onClick={() => deleteArticleAction(props)}>
+            <StarIcon />
+          </IconButton>
+        ) : (
+          <IconButton color="primary" onClick={() => saveArticleAction(props)}>
+            <StarBorderIcon />
+          </IconButton>
+        )}
+      </div>
+    </Card>
   );
 }
