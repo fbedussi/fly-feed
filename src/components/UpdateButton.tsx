@@ -1,11 +1,11 @@
 import { createSignal } from "solid-js";
 import { Article, FetchKo, FetchOk } from "../model";
 import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
-import { articles, MAX_ERRORS, setArticles, setScrollToTop, showScrollToTop } from "../state";
+import { getArticles, setArticles, MAX_ERRORS, setScrollToTop, showScrollToTop, getSubscriptions } from "../state";
 
 import { AutorenewIcon, Fab, KeyboardArrowUpIcon } from "../styleguide";
 import openDb from "../cache";
-import { getSubscriptions, useSetSubscriptions } from "../primitives/db";
+import { setSubscriptionsMutation } from "../primitives/db";
 import styles from "./UpdateButton.module.css";
 
 const sanitizeContent = (content = "") => {
@@ -21,8 +21,6 @@ const sanitizeContent = (content = "") => {
 
 export default function UpdateButton() {
   const [updating, setUpdating] = createSignal(false);
-
-  const mutation = useSetSubscriptions();
 
   return (
     <Fab
@@ -84,7 +82,7 @@ export default function UpdateButton() {
 
           const subscriptions = getSubscriptions();
           if (errors.length && subscriptions) {
-            mutation({
+            setSubscriptionsMutation({
               ...subscriptions,
               categories: subscriptions.categories.map((category) =>
                 errors.some(({ categoryId }) => categoryId === category.id)
@@ -107,7 +105,7 @@ export default function UpdateButton() {
             });
           }
 
-          const oldArticles = articles().map((oldArticle) => ({
+          const oldArticles = getArticles().map((oldArticle) => ({
             ...oldArticle,
             isNew: false,
           }));

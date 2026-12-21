@@ -121,7 +121,11 @@ function Fab(
   props: ParentProps<{ color?: "primary" | "secondary"; disabled?: boolean; onClick?: () => void }>,
 ) {
   return (
-    <button class={["fab", {secondary: props.color === 'secondary'}]} disabled={props.disabled} onClick={() => props.onClick?.()}>
+    <button
+      class={["fab", { secondary: props.color === "secondary" }]}
+      disabled={props.disabled}
+      onClick={() => props.onClick?.()}
+    >
       {props.children}
     </button>
   );
@@ -261,10 +265,6 @@ function ClearIcon() {
   );
 }
 
-function LinearProgress() {
-  return <progress />;
-}
-
 function Checkbox(
   props: ParentProps<{
     checked?: boolean;
@@ -381,7 +381,6 @@ export {
   Link,
   Chip,
   ClearIcon,
-  LinearProgress,
   Checkbox,
   UpdateDisabledIcon,
   KeyboardArrowUpIcon,

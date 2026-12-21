@@ -7,10 +7,10 @@
   display: flex;
   flex: 1;
   align-items: center;
-  padding: .75rem 1rem;
+  padding: 0.75rem 1rem;
   transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   width: 100%;
-  gap: .75rem;
+  gap: 0.75rem;
   opacity: 1;
 
   &:hover {
@@ -21,7 +21,7 @@
 .siteButton {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: 0.5rem;
   width: 100%;
 }
 

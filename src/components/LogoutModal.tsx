@@ -23,12 +23,7 @@ export default function LogoutModal() {
       <div class={styles.container}>
         <div>Are you sure you want to logout?</div>
         <div class={styles.buttons}>
-          <Button
-            command="close"
-            commandfor="logout-modal"
-            onClick={logout}
-            class="text"
-          >
+          <Button command="close" commandfor="logout-modal" onClick={logout} class="text">
             Yes
           </Button>
 

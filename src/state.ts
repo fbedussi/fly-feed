@@ -1,10 +1,12 @@
 import { createSignal } from "solid-js";
 
-import { CategoryDb, SavedArticle, SiteDb, User } from "./model";
+import { CategoryDb, SavedArticle, SiteDb, SubscriptionsDb, User } from "./model";
 
 export const [user, setUser] = createSignal<User | null | undefined>(undefined);
 
-export const [articles, setArticles] = createSignal<SavedArticle[]>([]);
+export const [getArticles, setArticles] = createSignal<SavedArticle[]>([]);
+
+export const [getSubscriptions, setSubscriptions] = createSignal<SubscriptionsDb>();
 
 export const [siteToEdit, setSiteToEdit] = createSignal<(SiteDb & { categoryId?: string }) | null>(
   null,
@@ -18,4 +20,6 @@ export const [showScrollToTop, setShowScrollToTop] = createSignal(false);
 
 export const [scrollToTop, setScrollToTop] = createSignal(false);
 
-export const [leftDrawerEl, setLeftDrawerEl] = createSignal<HTMLDialogElement | undefined>(undefined);
+export const [leftDrawerEl, setLeftDrawerEl] = createSignal<HTMLDialogElement | undefined>(
+  undefined,
+);

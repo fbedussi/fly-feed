@@ -10,7 +10,7 @@ export default function Header() {
       </IconButton>
       <Logo />
       <IconButton commandfor="right-drawer" command="show-modal">
-       <AccountCircleIcon />
+        <AccountCircleIcon />
       </IconButton>
     </AppBar>
   );

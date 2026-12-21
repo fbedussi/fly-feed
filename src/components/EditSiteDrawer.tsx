@@ -10,15 +10,13 @@ import {
   TextField,
 } from "../styleguide";
 import styles from "./EditSiteDrawer.module.css";
-import { getSubscriptions, useSetSubscriptions } from "../primitives/db";
+import { setSubscriptionsMutation } from "../primitives/db";
 import { useSearchParams } from "@solidjs/router";
-import { setSiteToEdit, siteToEdit } from "../state";
+import { getSubscriptions, setSiteToEdit, siteToEdit } from "../state";
 import { SiteDb } from "../model";
 
 export default function EditSiteDrawer() {
   const [, setSearchParams] = useSearchParams();
-
-  const mutation = useSetSubscriptions();
 
   const [deletedSite, setDeletedSite] = createSignal<(SiteDb & { categoryId?: string }) | null>(
     null,
@@ -83,7 +81,7 @@ export default function EditSiteDrawer() {
               : category,
           ),
         };
-    mutation(updatedData);
+    setSubscriptionsMutation(updatedData);
 
     setSiteToEdit(null);
   };
@@ -136,7 +134,7 @@ export default function EditSiteDrawer() {
       deleted: true,
     });
 
-    mutation(updatedData);
+    setSubscriptionsMutation(updatedData);
 
     setDeletedSite(siteToEdit());
 
@@ -158,7 +156,7 @@ export default function EditSiteDrawer() {
       siteId,
       deleted: false,
     });
-    mutation(updatedData);
+    setSubscriptionsMutation(updatedData);
 
     setSearchParams({ site: undefined }, { replace: true });
   };

@@ -1,11 +1,10 @@
 import { createSignal, For, Show } from "solid-js";
-import { leftDrawerEl, setCategoryToEdit, setLeftDrawerEl } from "../state";
+import { getSubscriptions, leftDrawerEl, setCategoryToEdit, setLeftDrawerEl } from "../state";
 import { AddIcon, CloseIcon, IconButton, TextField } from "../styleguide";
 import Category from "./Category";
 import styles from "./LeftDrawer.module.css";
 import Site from "./Site";
 import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
-import { getSubscriptions } from "../primitives/db";
 import { onSwipe } from "../libs/swipe";
 
 export default function LeftDrawer() {

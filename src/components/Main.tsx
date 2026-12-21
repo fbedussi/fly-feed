@@ -2,17 +2,16 @@ import { For, createEffect, createMemo, createSignal, onSettled, Loading } from 
 
 import styles from "./Main.module.css";
 import {
-  articles,
+  getArticles,
+  getSubscriptions,
   leftDrawerEl,
   scrollToTop,
-  setArticles,
   setScrollToTop,
   setShowScrollToTop,
 } from "../state";
 import { useSearchParams } from "@solidjs/router";
 import ArticleCard from "./ArticleCard";
 import { Chip } from "../styleguide";
-import { useGetSavedArticles, getSubscriptions } from "../primitives/db";
 import { onSwipe } from "../libs/swipe";
 import { createVirtualList } from "@solid-primitives/virtual";
 import LoadinPage from "../routes/Loading";
@@ -50,20 +49,6 @@ export default function Main() {
     },
   );
 
-  const savedArticlesQuery = useGetSavedArticles();
-  // false until the first article batch lands, so the list can tell
-  // "still loading" apart from "loaded and empty"
-  const [articlesLoaded, setArticlesLoaded] = createSignal(false);
-  createEffect(
-    () => savedArticlesQuery(),
-    (savedArticles) => {
-      if (savedArticles) {
-        setArticles(savedArticles);
-        setArticlesLoaded(true);
-      }
-    },
-  );
-
   // parsing dates is only cheap the first time; keep timestamps around for
   // re-sorts so the filter+sort stays light when the list re-runs
   const isoDateTimes = new Map<string, number>();
@@ -78,7 +63,7 @@ export default function Main() {
   };
 
   const getFilteredArticles = createMemo(() =>
-    articles()
+    getArticles()
       ?.filter(({ categoryId, siteId }) => {
         const categoryMatch = searchParams.category ? categoryId === searchParams.category : true;
         const siteMatch = searchParams.site ? siteId === searchParams.site : true;
@@ -226,12 +211,7 @@ export default function Main() {
                   top: `${virtualState().viewerTop}px`,
                 }}
               >
-                <For
-                  each={getVisibleItems()}
-                  fallback={articlesLoaded() ? <p>No items</p> : <LoadinPage />}
-                >
-                  {(item) => <ArticleCard {...item} />}
-                </For>
+                <For each={getVisibleItems()}>{(item) => <ArticleCard {...item} />}</For>
               </div>
             </div>
           </div>

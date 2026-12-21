@@ -1,6 +1,7 @@
 import { Article } from "../model";
-import { useDeleteArticle, getSubscriptions, useSaveArticle } from "../primitives/db";
+import { deleteArticleAction, saveArticleAction } from "../primitives/db";
 import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
+import { getSubscriptions } from "../state";
 import {
   Card,
   CardContent,
@@ -24,9 +25,6 @@ export default function (props: {
   const getCategoryName = (categoryId: string) => {
     return getSubscriptions()?.categories.find(({ id }) => id === categoryId)?.name;
   };
-
-  const saveArticleMutation = useSaveArticle();
-  const deleteArticleMutation = useDeleteArticle();
 
   return (
     <div class={styles.listItem}>
@@ -69,11 +67,11 @@ export default function (props: {
             Read More
           </Link>
           {props.article.saved ? (
-            <IconButton color="primary" onClick={() => deleteArticleMutation(props)}>
+            <IconButton color="primary" onClick={() => deleteArticleAction(props)}>
               <StarIcon />
             </IconButton>
           ) : (
-            <IconButton color="primary" onClick={() => saveArticleMutation(props)}>
+            <IconButton color="primary" onClick={() => saveArticleAction(props)}>
               <StarBorderIcon />
             </IconButton>
           )}

@@ -1,20 +1,12 @@
 import { Show } from "solid-js";
 import { SiteDb } from "../model";
-import {
-  Badge,
-  EditIcon,
-  IconButton,
-  LinearProgress,
-  UpdateDisabledIcon,
-  LinkIcon,
-} from "../styleguide";
+import { Badge, EditIcon, IconButton, UpdateDisabledIcon, LinkIcon } from "../styleguide";
 import { useSearchParams } from "@solidjs/router";
 
 import styles from "./Site.module.css";
-import { articles, MAX_ERRORS, setSiteToEdit } from "../state";
-import { useSetSubscriptionsLoading } from "../primitives/db";
+import { getArticles, MAX_ERRORS, setSiteToEdit } from "../state";
 
-export default function Site(props:{
+export default function Site(props: {
   site: SiteDb;
   categoryId?: string;
   sx?: Record<string, any>;
@@ -27,78 +19,66 @@ export default function Site(props:{
   };
 
   const getNumberOfNewArticles = () =>
-    articles().filter(({ isNew, siteId }) => isNew && siteId === props.site.id).length;
-
-  const isLoading = useSetSubscriptionsLoading();
+    getArticles().filter(({ isNew, siteId }) => isNew && siteId === props.site.id).length;
 
   return (
-    <li
-    class={styles.container}
-    >
-      {isLoading() ? (
-        <div class={styles.progressContainer}>
-          <LinearProgress />
-        </div>
-      ) : (
-        <button
-          class={styles.siteButton}
-          onClick={() => {
-            if (searchParams.site === props.site.id) {
-              setSearchParams({ ...searchParams, site: undefined }, { replace: true });
-            } else {
-              setSearchParams(
-                { ...searchParams, site: props.site.id, category: props.categoryId },
-                { replace: true },
+    <li class={styles.container}>
+      <button
+        class={styles.siteButton}
+        onClick={() => {
+          if (searchParams.site === props.site.id) {
+            setSearchParams({ ...searchParams, site: undefined }, { replace: true });
+          } else {
+            setSearchParams(
+              { ...searchParams, site: props.site.id, category: props.categoryId },
+              { replace: true },
+            );
+          }
+        }}
+      >
+        {props.site.muted && <UpdateDisabledIcon />}
+        <Badge badgeContent={getNumberOfNewArticles()}>
+          <div
+            draggable="true"
+            onDragStart={(e) => {
+              e.dataTransfer?.setData(
+                "text/plain",
+                JSON.stringify({
+                  site: props.site,
+                  categoryId: props.categoryId,
+                }),
               );
-            }
-          }}
-        >
-          {props.site.muted && <UpdateDisabledIcon />}
-          <Badge
-            badgeContent={getNumberOfNewArticles()}
-          >
-            <div
-              draggable="true"
-              onDragStart={(e) => {
-                e.dataTransfer?.setData(
-                  "text/plain",
-                  JSON.stringify({
-                    site: props.site,
-                    categoryId: props.categoryId,
-                  }),
-                );
-              }}
+            }}
 
-              class={{
-                textEllipsis: true,
-                [styles.withErrors]: !!props.site.errorTimestamps.length,
-                [styles.withPermanentErrors]: props.site.errorTimestamps.length >= MAX_ERRORS,
+            class={{
+              textEllipsis: true,
+              [styles.withErrors]: !!props.site.errorTimestamps.length,
+              [styles.withPermanentErrors]: props.site.errorTimestamps.length >= MAX_ERRORS,
+            }}
+          >
+            <div class={styles.siteNameAndLink}>
+              <span class={styles.siteName}>{props.site.title} </span>
+              <a href={props.site.htmlUrl} target="_blank">
+                <LinkIcon />
+              </a>
+            </div>
+          </div>
+        </Badge>
+
+        <div class={styles.buttons}>
+          <Show when={isSelected()}>
+            <IconButton
+              size="small"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSiteToEdit({ ...props.site, categoryId: props.categoryId });
               }}
             >
-              <div class={styles.siteNameAndLink}>
-                <span class={styles.siteName}>{props.site.title} </span>
-                <a href={props.site.htmlUrl} target="_blank">
-                  <LinkIcon />
-                </a>
-              </div>
-            </div>
-          </Badge>
-
-          <div class={styles.buttons}>
-            <Show when={isSelected()}>
-              <IconButton
-                size="small"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSiteToEdit({ ...props.site, categoryId: props.categoryId });
-                }}
-              >
-                <EditIcon />
-              </IconButton>
-            </Show>
-          </div>
-        </button>
-      )}
+              <EditIcon />
+            </IconButton>
+          </Show>
+        </div>
+      </button>
     </li>
   );
-};
+}

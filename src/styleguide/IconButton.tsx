@@ -6,12 +6,17 @@ export default function IconButton(
     color?: "primary";
     onClick?: (e: MouseEvent) => void;
     class?: string;
-    command?: 'show-modal' | 'close'
-    commandfor?: string
+    command?: "show-modal" | "close";
+    commandfor?: string;
   }>,
 ) {
   return (
-    <button command={props.command} commandfor={props.commandfor} class={["icon-btn", props.class]} onClick={(e) => props.onClick?.(e)}>
+    <button
+      command={props.command}
+      commandfor={props.commandfor}
+      class={["icon-btn", props.class]}
+      onClick={(e) => props.onClick?.(e)}
+    >
       {props.children}
     </button>
   );
