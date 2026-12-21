@@ -47,16 +47,15 @@ export default function (props: {
           <div
             class={{
               [styles.imageAndText]: true,
-              [styles.oneColumn]: !props.article.images,
+              [styles.oneColumn]: !props.article.images?.length,
             }}
           >
             <div
-              // variant="body2"
               class={styles.articleContent}
               // oxlint-disable-next-line solid/no-innerhtml
               innerHTML={props.article.content}
             />
-            {!!props.article.images && (
+            {!!props.article.images?.length && (
               // oxlint-disable-next-line solid/no-innerhtml
               <div class={styles.imageWrapper} innerHTML={props.article.images[0]} />
             )}

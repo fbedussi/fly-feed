@@ -37,7 +37,7 @@ export default function App() {
       {() => (
         <>
           <Show when={user()}>
-            <HomePage />
+            {user => <HomePage user={user()}/>}
           </Show>
           <Show when={user() === undefined}>
             <LoadingPage />

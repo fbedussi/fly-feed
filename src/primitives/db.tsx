@@ -11,52 +11,39 @@ import { db } from "../backend/init";
 import { Article, SavedArticle, SubscriptionsDb } from "../model";
 import { setArticles, setSubscriptions, user } from "../state";
 import openDb from "../cache";
-import { action, createEffect, createRoot } from "solid-js";
+import { action } from "solid-js";
 
 const SUBSCRIPTIONS_COLLECTION_NAME = "subscriptions";
 const ARTICLES_COLLECTION_NAME = "articles";
 
-createRoot(() =>
-  createEffect(
-    () => user(),
-    (user) => {
-      let unsubSubscriptions: () => void;
-      let unsubArticles: () => void;
-      if (user) {
-        getDbSubscriptions(user.id).then((subscriptions) => setSubscriptions(subscriptions));
+export function loadData(userId: string) {
+  let unsubSubscriptions: () => void;
+  let unsubArticles: () => void;
+  getDbSubscriptions(userId).then((subscriptions) => setSubscriptions(subscriptions));
 
-        unsubSubscriptions = onSnapshot(doc(db, SUBSCRIPTIONS_COLLECTION_NAME, user.id), (doc) => {
-          const data = doc.data();
-          if (data) {
-            setSubscriptions(data as SubscriptionsDb);
-          }
-        });
+  unsubSubscriptions = onSnapshot(doc(db, SUBSCRIPTIONS_COLLECTION_NAME, userId), (doc) => {
+    const data = doc.data();
+    if (data) {
+      setSubscriptions(data as SubscriptionsDb);
+    }
+  });
 
-        _getSavedArticles(user.id).then((articles) => {
-          setArticles(articles);
-        });
+  getSavedArticles(userId).then(setArticles);
 
-        unsubArticles = onSnapshot(doc(db, ARTICLES_COLLECTION_NAME, user.id), (doc) => {
-          const data = doc.data();
-          if (data) {
-            mergeSavedArticlesWithCachedArticles(data.articles as SavedArticle[]).then((articles) =>
-              setArticles(articles),
-            );
-          }
-        });
-      }
-      return () => {
-        unsubSubscriptions?.();
-        unsubArticles?.();
-      };
-    },
-  ),
-);
+  unsubArticles = onSnapshot(doc(db, ARTICLES_COLLECTION_NAME, userId), (doc) => {
+    const data = doc.data();
+    if (data) {
+      mergeSavedArticlesWithCachedArticles(data.articles as SavedArticle[]).then(setArticles);
+    }
+  });
 
-async function getDbSubscriptions(userId?: string) {
-  if (!userId) {
-    return;
-  }
+  return () => {
+    unsubSubscriptions?.();
+    unsubArticles?.();
+  };
+}
+
+async function getDbSubscriptions(userId: string) {
   const docRef = doc(db, SUBSCRIPTIONS_COLLECTION_NAME, userId);
   const querySnapshot = await getDoc(docRef);
   return querySnapshot.data() as SubscriptionsDb;
@@ -83,7 +70,7 @@ async function getArticlesCachedOnDevice(): Promise<SavedArticle[]> {
   return cachedDataParsed ? cachedDataParsed.articles : [];
 }
 
-async function _getSavedArticles(userId?: string) {
+async function getSavedArticles(userId?: string) {
   if (!userId) {
     throw new Error("missing user id");
   }
