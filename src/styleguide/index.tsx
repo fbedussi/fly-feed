@@ -106,7 +106,7 @@ function TextField(props: {
         ref={props.inputRef}
         type={props.type ?? "text"}
         value={props.value}
-        onChange={(e) => props.onChange && props.onChange(e)}
+        onInput={(e) => props.onChange && props.onChange(e)}
         onFocus={() => props.onFocus?.()}
       />
     </label>
