@@ -97,7 +97,6 @@ export default function Category(props: { category: CategoryDb & { draft?: boole
         <div class={styles.buttons}>
           <Show when={isOpen()}>
             <IconButton
-              size="small"
               onClick={(e) => {
                 e.stopPropagation();
 
@@ -117,7 +116,6 @@ export default function Category(props: { category: CategoryDb & { draft?: boole
               <AddIcon />
             </IconButton>
             <IconButton
-              size="small"
               onClick={() => {
                 setCategoryToEdit(props.category);
               }}

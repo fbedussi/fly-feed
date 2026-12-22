@@ -10,10 +10,7 @@ export default function RightDrawer() {
         <div class={styles.rightDrawerInner}>
           <div class={styles.closeButtonWrapper}>
             <IconButton
-              size="large"
-              // edge="start"
               aria-label="menu"
-              // sx={{ mr: 2 }}
               command="close"
               commandfor="right-drawer"
             >

@@ -188,7 +188,6 @@ export default function EditSiteDrawer() {
         <div class={styles.topDrawerInner}>
           <div class={styles.closeButtonWrapper}>
             <IconButton
-              size="large"
               aria-label="menu"
               command="close"
               commandfor="edit-site-drawer"

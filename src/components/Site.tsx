@@ -68,7 +68,6 @@ export default function Site(props: {
         <div class={styles.buttons}>
           <Show when={isSelected()}>
             <IconButton
-              size="small"
               onClick={(e) => {
                 e.stopPropagation();
                 setSiteToEdit({ ...props.site, categoryId: props.categoryId });

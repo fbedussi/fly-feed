@@ -2,7 +2,6 @@ import { ParentProps } from "solid-js";
 
 export default function IconButton(
   props: ParentProps<{
-    size?: "small" | "medium" | "large";
     color?: "primary";
     onClick?: (e: MouseEvent) => void;
     class?: string;

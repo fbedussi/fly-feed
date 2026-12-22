@@ -114,7 +114,6 @@ export default function EditCategoryDrawer() {
         <div class={styles.topDrawerInner}>
           <div class={styles.closeButtonWrapper}>
             <IconButton
-              size="large"
               aria-label="menu"
               command="close"
               commandfor="edit-category-drawer"

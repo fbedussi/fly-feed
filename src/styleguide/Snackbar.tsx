@@ -34,7 +34,7 @@ const Snackbar: ParentComponent<{
     >
       {props.message || children(() => props.children)}
       {props.action}
-      <IconButton size="small" onClick={() => props.onClose()}>
+      <IconButton onClick={() => props.onClose()}>
         <CloseIcon />
       </IconButton>
     </div>

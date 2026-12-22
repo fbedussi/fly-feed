@@ -31,7 +31,7 @@ export default function LeftDrawer() {
         })}
       >
         <div class={styles.closeButtonWrapper}>
-          <IconButton size="large" aria-label="menu" command="close" commandfor="left-drawer">
+          <IconButton aria-label="menu" command="close" commandfor="left-drawer">
             <CloseIcon />
           </IconButton>
         </div>
