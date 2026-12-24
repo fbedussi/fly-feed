@@ -41,5 +41,5 @@
   grid-auto-flow: column;
   grid-template-columns: repeat(var(--number-of-cols), 1fr);
   gap: 1rem;
-  grid-template-rows: 100%
+  grid-template-rows: 100%;
 }

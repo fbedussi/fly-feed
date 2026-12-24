@@ -187,11 +187,7 @@ export default function EditSiteDrawer() {
       <dialog id="edit-site-drawer" closedby="any" ref={drawerEl} class="drawer top">
         <div class={styles.topDrawerInner}>
           <div class={styles.closeButtonWrapper}>
-            <IconButton
-              aria-label="menu"
-              command="close"
-              commandfor="edit-site-drawer"
-            >
+            <IconButton aria-label="menu" command="close" commandfor="edit-site-drawer">
               <CloseIcon />
             </IconButton>
           </div>

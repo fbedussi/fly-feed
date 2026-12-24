@@ -113,11 +113,7 @@ export default function EditCategoryDrawer() {
       <dialog id="edit-category-drawer" closedby="any" ref={drawerEl} class="drawer top">
         <div class={styles.topDrawerInner}>
           <div class={styles.closeButtonWrapper}>
-            <IconButton
-              aria-label="menu"
-              command="close"
-              commandfor="edit-category-drawer"
-            >
+            <IconButton aria-label="menu" command="close" commandfor="edit-category-drawer">
               <CloseIcon />
             </IconButton>
           </div>

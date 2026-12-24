@@ -114,7 +114,7 @@ export default function Main() {
     if (scrollTargetElement) {
       const availableWidth = scrollTargetElement.clientWidth;
       const numberOfCols = Math.ceil(availableWidth / 700);
-      scrollTargetElement.style.setProperty('--number-of-cols', numberOfCols.toString());
+      scrollTargetElement.style.setProperty("--number-of-cols", numberOfCols.toString());
       setNumberOfCols(numberOfCols);
     }
   };
@@ -183,11 +183,7 @@ export default function Main() {
           </div>
         )}
         <div ref={container} class={styles.scrollContainer}>
-          <div
-            class={styles.scrollingElement}
-            onScroll={onScroll}
-            ref={scrollTargetElement}
-          >
+          <div class={styles.scrollingElement} onScroll={onScroll} ref={scrollTargetElement}>
             <div
               style={{
                 position: "relative",

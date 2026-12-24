@@ -36,9 +36,7 @@ export default function App() {
     <Router>
       {() => (
         <>
-          <Show when={user()}>
-            {user => <HomePage user={user()}/>}
-          </Show>
+          <Show when={user()}>{(user) => <HomePage user={user()} />}</Show>
           <Show when={user() === undefined}>
             <LoadingPage />
           </Show>

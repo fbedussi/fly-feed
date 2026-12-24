@@ -1,7 +1,14 @@
 import { createSignal } from "solid-js";
 import { Article, FetchKo, FetchOk } from "../model";
 import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
-import { getArticles, setArticles, MAX_ERRORS, setScrollToTop, showScrollToTop, getSubscriptions } from "../state";
+import {
+  getArticles,
+  setArticles,
+  MAX_ERRORS,
+  setScrollToTop,
+  showScrollToTop,
+  getSubscriptions,
+} from "../state";
 
 import { AutorenewIcon, Fab, KeyboardArrowUpIcon } from "../styleguide";
 import openDb from "../cache";
