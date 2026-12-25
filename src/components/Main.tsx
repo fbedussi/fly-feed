@@ -17,6 +17,17 @@ import { createVirtualList } from "@solid-primitives/virtual";
 import LoadinPage from "../routes/Loading";
 import { SavedArticle } from "../model";
 
+const throttle = <T,>(fn: (...args: T[]) => void, delay = 100) => {
+  let lastTime = 0;
+  return (...args: T[]) => {
+    let now = Date.now();
+    if (now - lastTime >= delay) {
+      fn(...args);
+      lastTime = now;
+    }
+  };
+};
+
 export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -52,19 +63,24 @@ export default function Main() {
 
   const [numberOfCols, setNumberOfCols] = createSignal(1);
 
-  const getFilteredArticles = createMemo(() => {
-    const filteredAndSortedArticles = getArticles()
-      ?.filter(({ categoryId, siteId }) => {
-        const categoryMatch = searchParams.category ? categoryId === searchParams.category : true;
-        const siteMatch = searchParams.site ? siteId === searchParams.site : true;
+  const getSortedArticle = createMemo(() => {
+    return getArticles().sort((a1, a2) => {
+      return a2.article.isoDate > a1.article.isoDate ? 1 : -1;
+    });
+  });
 
-        return categoryMatch && siteMatch;
-      })
-      .sort((a1, a2) => {
-        const t1 = new Date(a1.article.isoDate || 0).getTime();
-        const t2 = new Date(a2.article.isoDate || 0).getTime();
-        return t2 - t1;
-      });
+  const getFilteredArticles = createMemo(() => {
+    const filteredAndSortedArticles =
+      searchParams.category || searchParams.site
+        ? getSortedArticle()?.filter(({ categoryId, siteId }) => {
+            const categoryMatch = searchParams.category
+              ? categoryId === searchParams.category
+              : true;
+            const siteMatch = searchParams.site ? siteId === searchParams.site : true;
+
+            return categoryMatch && siteMatch;
+          })
+        : getSortedArticle();
 
     const cols = numberOfCols();
     if (cols === 1) {
@@ -134,16 +150,17 @@ export default function Main() {
     items: () => getFilteredArticles(),
     rootHeight,
     rowHeight: 300,
-    overscanCount: 1,
+    overscanCount: 2,
   });
 
+  const throttledOnListScroll = throttle(onListScroll, 50);
   const onScroll = (e: Event & { currentTarget: HTMLDivElement }) => {
-    if (e.currentTarget?.scrollTop > 1000) {
+    if (e.currentTarget.scrollTop > 1000) {
       setShowScrollToTop(true);
     } else {
       setShowScrollToTop(false);
     }
-    onListScroll(e);
+    throttledOnListScroll(e);
   };
 
   let container!: HTMLDivElement;
