@@ -1,44 +1,44 @@
-import { children, createEffect, ParentComponent } from "solid-js";
+import { children, createEffect, ParentProps } from "solid-js";
 
 import styles from "./Snackbar.module.css";
-import IconButton from "./IconButton";
 import { JSX } from "@solidjs/web/jsx-runtime";
-import CloseIcon from "./CloseIcon";
 
-const Snackbar: ParentComponent<{
-  open: boolean;
-  autoHideDuration?: number;
-  onClose: () => void;
-  message?: string;
-  action?: JSX.Element;
-}> = (props) => {
+export default function Snackbar(
+  props: ParentProps<{
+    open: boolean;
+    autoHideDuration?: number;
+    onClose: () => void;
+    message?: string;
+    action?: JSX.Element;
+  }>,
+) {
+  let ref!: HTMLDivElement;
+  let timeout: NodeJS.Timeout | undefined
+
   createEffect(
     () => [props.open, props.autoHideDuration],
     ([open, autoHideDuration]) => {
+      if (timeout) {
+        clearTimeout(timeout)
+        timeout = undefined
+      }
+
       if (open) {
-        setTimeout(() => {
+        timeout = setTimeout(() => {
+          ref.hidePopover();
           props.onClose();
         }, autoHideDuration || 10000);
+        ref.showPopover();
+      } else {
+        ref.hidePopover();
       }
     },
   );
 
   return (
-    <div
-      class={[
-        styles.snackbar,
-        {
-          [styles.open]: props.open,
-        },
-      ]}
-    >
+    <div ref={ref} popover="manual" class={["snackbar", styles.container]}>
       {props.message || children(() => props.children)}
       {props.action}
-      <IconButton onClick={() => props.onClose()}>
-        <CloseIcon />
-      </IconButton>
     </div>
   );
-};
-
-export default Snackbar;
+}

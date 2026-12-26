@@ -249,7 +249,7 @@ fieldset {
   }
 
   &.text {
-    --background-color: var(--color-background);
+    --background-color: transparent;
     color: var(--color-primary);
   }
 
@@ -341,6 +341,7 @@ fieldset {
 
 @starting-style {
   .snackbar:popover-open {
+    display: flex;
     transform: translateX(200%);
   }
 }

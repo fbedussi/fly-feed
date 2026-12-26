@@ -43,14 +43,14 @@ export default function EditCategoryDrawer() {
     setCategoryToEdit(null);
   };
 
-  const deleteCategory = () => {
+  const deleteCategory = async () => {
     const subscriptions = getSubscriptions();
     if (!subscriptions) {
       return;
     }
 
     const categoryId = categoryToEdit()?.id;
-    setSubscriptionsMutation({
+    await setSubscriptionsMutation({
       ...subscriptions,
       categories: subscriptions.categories.map((category) =>
         category.id === categoryId
@@ -69,10 +69,10 @@ export default function EditCategoryDrawer() {
     setSearchParams({ site: undefined }, { replace: true });
   };
 
-  const undeleteCategory = () => {
+  const undeleteCategory = async () => {
     const subscriptions = getSubscriptions();
     if (subscriptions) {
-      setSubscriptionsMutation({
+      await setSubscriptionsMutation({
         ...subscriptions,
         categories: subscriptions.categories.map((category) =>
           category.id === deletedCategory()?.id
@@ -185,8 +185,9 @@ export default function EditCategoryDrawer() {
           <Button
             class="text"
             onClick={() => {
-              undeleteCategory();
-              setDeletedCategory(null);
+              undeleteCategory().then(() => {
+                setDeletedCategory(null);
+              });
             }}
           >
             undo
