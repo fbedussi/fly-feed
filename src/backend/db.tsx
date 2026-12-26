@@ -7,7 +7,7 @@ import {
   setDoc,
   updateDoc,
 } from "firebase/firestore";
-import { db } from "../backend/init";
+import { db } from "./init";
 import { Article, SavedArticle, SubscriptionsDb } from "../model";
 import { setArticles, setSubscriptions, user } from "../state";
 import openDb from "../cache";

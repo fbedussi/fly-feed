@@ -1,6 +1,6 @@
 import { Article } from "../model";
-import { deleteArticleAction, saveArticleAction } from "../primitives/db";
-import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
+import { deleteArticleAction, saveArticleAction } from "../backend/db";
+import { useGetSitesFromSubscriptions } from "../libs/useGetSitesFromSubscriptions";
 import { getSubscriptions } from "../state";
 import {
   Card,

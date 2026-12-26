@@ -15,7 +15,7 @@ import { useSearchParams } from "@solidjs/router";
 
 import styles from "./Category.module.css";
 import { getArticles, getSubscriptions, setCategoryToEdit, setSiteToEdit } from "../state";
-import { setSubscriptionsMutation } from "../primitives/db";
+import { setSubscriptionsMutation } from "../backend/db";
 
 export default function Category(props: { category: CategoryDb & { draft?: boolean } }) {
   const [searchParams, setSearchParams] = useSearchParams();

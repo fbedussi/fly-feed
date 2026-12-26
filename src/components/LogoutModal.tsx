@@ -9,11 +9,6 @@ const logout = () =>
       setUser(null);
     })
     .catch((error) => {
-      // notificationsActions.addNotification({
-      //   type: 'error',
-      //   messageLabelKey: error.message,
-      //   id: error.message,
-      // }),
       alert(error.message);
     });
 
@@ -27,7 +22,7 @@ export default function LogoutModal() {
             Yes
           </Button>
 
-          <Button command="close" commandfor="logout-modal" /* variant="contained" */>
+          <Button command="close" commandfor="logout-modal">
             Cancel
           </Button>
         </div>

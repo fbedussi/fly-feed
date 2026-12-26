@@ -43,7 +43,6 @@ export default function RightDrawer() {
             {/*<TextField*/}
             {/*  label="Consecutive failures before disabling a site"*/}
             {/*  type="number"*/}
-            {/*  fullWidth*/}
             {/*/>*/}
 
             <button class="btn text" command="show-modal" commandfor="logout-modal">

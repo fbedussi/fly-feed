@@ -4,7 +4,7 @@ import { AddIcon, CloseIcon, IconButton, TextField } from "../styleguide";
 import Category from "./Category";
 import styles from "./LeftDrawer.module.css";
 import Site from "./Site";
-import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
+import { useGetSitesFromSubscriptions } from "../libs/useGetSitesFromSubscriptions";
 import { onSwipe } from "../libs/swipe";
 
 export default function LeftDrawer() {

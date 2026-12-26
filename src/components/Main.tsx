@@ -14,7 +14,7 @@ import ArticleCard from "./ArticleCard";
 import { Chip } from "../styleguide";
 import { onSwipe } from "../libs/swipe";
 import { createVirtualList } from "@solid-primitives/virtual";
-import LoadinPage from "../routes/Loading";
+import LoadinPage from "../pages/Loading";
 import { SavedArticle } from "../model";
 
 const throttle = <T,>(fn: (...args: T[]) => void, delay = 100) => {

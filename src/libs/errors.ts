@@ -1,3 +1,4 @@
 export const handleError = (error: Error) => {
-  throw error;
+  console.error(error);
+  alert(error.message);
 };

@@ -10,7 +10,7 @@ import RightDrawer from "../components/RightDrawer";
 import EditSiteDrawer from "../components/EditSiteDrawer";
 import EditCategoryDrawer from "../components/EditCategoryDrawer";
 import { User } from "../model";
-import { loadData } from "../primitives/db";
+import { loadData } from "../backend/db";
 
 export default function Home(props: { user: User }) {
   onSettled(() => {

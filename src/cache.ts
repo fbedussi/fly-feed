@@ -12,7 +12,6 @@ const openDb = (): Promise<typeof dbInterface> =>
   new Promise((resolve, reject) => {
     const dbName = "fly-feed";
     const request = indexedDB.open(dbName);
-    let newDb = false;
 
     request.addEventListener("error", () => reject(`Error opening DB ${dbName}: ${request.error}`));
 
@@ -28,8 +27,6 @@ const openDb = (): Promise<typeof dbInterface> =>
       } catch (e) {
         reject("Error creating updates store");
       }
-
-      newDb = true;
     });
 
     request.addEventListener("success", (event) => {

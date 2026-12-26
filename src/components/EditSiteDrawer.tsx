@@ -10,7 +10,7 @@ import {
   TextField,
 } from "../styleguide";
 import styles from "./EditSiteDrawer.module.css";
-import { setSubscriptionsMutation } from "../primitives/db";
+import { setSubscriptionsMutation } from "../backend/db";
 import { useSearchParams } from "@solidjs/router";
 import { getSubscriptions, setSiteToEdit, siteToEdit } from "../state";
 import { SiteDb } from "../model";

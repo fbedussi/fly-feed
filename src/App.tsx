@@ -4,9 +4,9 @@ import "./poor-material.css";
 import "./global.css";
 import { initAuth } from "./backend/init";
 import { setUser, user } from "./state";
-import HomePage from "./routes";
-import LoginPage from "./routes/login";
-import LoadingPage from "./routes/Loading";
+import HomePage from "./pages/Home";
+import LoginPage from "./pages/login";
+import LoadingPage from "./pages/Loading";
 
 function fetchUser() {
   initAuth

@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import { Article, FetchKo, FetchOk } from "../model";
-import { useGetSitesFromSubscriptions } from "../primitives/useGetSitesFromSubscriptions";
+import { useGetSitesFromSubscriptions } from "../libs/useGetSitesFromSubscriptions";
 import {
   getArticles,
   setArticles,
@@ -12,7 +12,7 @@ import {
 
 import { AutorenewIcon, Fab, KeyboardArrowUpIcon } from "../styleguide";
 import openDb from "../cache";
-import { setSubscriptionsMutation } from "../primitives/db";
+import { setSubscriptionsMutation } from "../backend/db";
 import styles from "./UpdateButton.module.css";
 
 const sanitizeContent = (content = "") => {

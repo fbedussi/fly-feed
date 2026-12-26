@@ -10,7 +10,7 @@ import {
   TextField,
 } from "../styleguide";
 import styles from "./EditCategoryDrawer.module.css";
-import { setSubscriptionsMutation } from "../primitives/db";
+import { setSubscriptionsMutation } from "../backend/db";
 import { useSearchParams } from "@solidjs/router";
 import { categoryToEdit, getSubscriptions, setCategoryToEdit } from "../state";
 import { CategoryDb } from "../model";

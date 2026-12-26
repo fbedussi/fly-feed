@@ -286,7 +286,7 @@ fieldset {
 
   &.secondary {
     --background-color: var(--color-secondary);
-    --color: var(var(--color-text-on-secondary));
+    --color: var(--color-text-on-secondary);
   }
 }
 

@@ -13,14 +13,14 @@ export default function Snackbar(
   }>,
 ) {
   let ref!: HTMLDivElement;
-  let timeout: NodeJS.Timeout | undefined
+  let timeout: NodeJS.Timeout | undefined;
 
   createEffect(
     () => [props.open, props.autoHideDuration],
     ([open, autoHideDuration]) => {
       if (timeout) {
-        clearTimeout(timeout)
-        timeout = undefined
+        clearTimeout(timeout);
+        timeout = undefined;
       }
 
       if (open) {
