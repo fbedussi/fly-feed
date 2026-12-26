@@ -45,9 +45,3 @@ body {
 .full-width {
   width: 100%;
 }
-
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}

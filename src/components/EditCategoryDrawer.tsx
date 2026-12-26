@@ -153,7 +153,7 @@ export default function EditCategoryDrawer() {
                 Mute
               </Checkbox>
               <Button
-                class="warning"
+                class="warning outlined"
                 onClick={(e) => {
                   e.stopPropagation();
                   deleteCategory();
