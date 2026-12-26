@@ -31,6 +31,13 @@ function fetchUser() {
 
 export default function App() {
   onSettled(fetchUser);
+  onSettled(() => {
+    // Register only in production builds; a dev server service worker
+    // would serve stale assets while developing.
+    if ("serviceWorker" in navigator && import.meta.env.PROD) {
+      navigator.serviceWorker.register("/sw.js");
+    }
+  });
 
   return (
     <Router>
